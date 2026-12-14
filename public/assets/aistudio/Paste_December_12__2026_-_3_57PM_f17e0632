@@ -1,0 +1,1779 @@
+
+# PHASE 9 — THE LIVING DUEL ACADEMY, STUDENT LIFE, COMPETITIVE RANKING & NEXT-GENERATION HOLOGRAPHIC DUEL SYSTEM
+
+## PRIMARY DIRECTIVE
+
+Transform Yu-Gi-Oh! GX: Duelist Unbound into a fully functioning, living Duel Academy experience while introducing a major visual and technical evolution to the duel presentation.
+
+This phase has TWO equally important objectives:
+
+OBJECTIVE A — LIVING DUEL ACADEMY
+
+Build a functioning school environment with meaningful dorm placement, personal rooms, teacher relationships, nighttime curfews, faculty patrols, school reputation, competitive rankings, rank-up examinations, NPC challenges, player-initiated challenges, dorm rivalries, and campus-wide tournaments.
+
+OBJECTIVE B — HOLOGRAPHIC DUEL MONSTERS
+
+Upgrade the existing duel presentation toward a premium, high-detail holographic monster battle system.
+
+When a monster is summoned, its holographic manifestation should materialize above its actual card zone.
+
+When it attacks, the monster should perform an attack animation and produce an Attribute-appropriate attack effect that visibly travels toward its target.
+
+The intended visual ambition is comparable to a premium modern anime game, while preserving actual Yu-Gi-Oh! rules and the existing duel engine.
+
+Both objectives must be implemented as real connected gameplay systems.
+
+Do not create disconnected demonstrations, static mockups, placeholder menus presented as finished features, or systems that exist only in data structures.
+
+---
+
+# PART 1 — PROJECT INSPECTION & PRESERVATION
+
+Before changing anything, inspect the complete current project.
+
+Audit:
+- Current building registry.
+- All building floor maps.
+- Room maps and room connections.
+- Staircases, elevators, ladders, escalators, and other vertical connections.
+- NPC database and all 112 existing NPCs.
+- NPC assignments, schedules, patrols, and dialogue.
+- Existing school classes and attendance systems.
+- Existing Academy Rankings and Dorm Cup.
+- Existing character creator and Entrance Exam.
+- Existing personal dorm room customization.
+- Existing save schema and migrations.
+- Existing duel engine and duel renderer.
+- Card artwork and card database.
+- Monster Attributes and card metadata.
+- Summoning, combat, attack declaration, battle resolution, and destruction pipelines.
+- Existing animation and rendering systems.
+- Existing game settings and performance controls.
+
+Do not replace functioning systems simply to implement the new features.
+
+Reuse and extend existing systems wherever practical.
+
+Preserve the existing campaign, maps, characters, cards, decks, story decisions, endings, relationships, progression, and save data.
+
+Do not reset the project.
+
+## Existing content that must remain intact
+
+- 3,239 card database entries.
+- 3,186 Casual custom starting-deck-available cards.
+- 3,166 Competitive Retro Banlist starting-deck-available cards.
+- 53 Special Unlocks.
+- Five original starter deck options.
+- Existing custom deck builder.
+- Existing authentic card artwork and previews.
+- Existing duel engine and card mechanics.
+- Existing Tribute Summon and Elemental HERO Bladedge fixes.
+- 80 main campaign missions.
+- 30 character episodes.
+- Three campaign endings.
+- 14 lore entries.
+- 16 post-game contracts.
+- Existing maps, buildings, NPCs, and world connections.
+- Existing character customization.
+- Existing shops, inventory, and progression.
+- Endless Mode.
+- Online Hub and existing online infrastructure.
+- Existing save compatibility.
+
+If a regression is discovered, fix it rather than removing functionality.
+
+---
+
+# PART 2 — COMPLETE BUILDING, FLOOR & ROOM AUDIT
+
+The latest reported building structures are:
+
+| Building | Reported structure |
+|---|---|
+| Slifer Red | Ground Floor + Secret Basement B01 |
+| Ra Yellow | 3 floors |
+| Obelisk Boys | 5 floors |
+| Obelisk Girls | 4 floors |
+| Main Academy | Sub-Levels B01–B02 + 5 floors |
+| Abandoned Dorm | 2 floors + Basement B01 |
+
+Inspect the actual implementation and verify these structures before making changes.
+
+Do not assume a floor exists simply because it appears in a registry.
+
+## Room registry
+
+Create or complete a central room registry identifying:
+- Building.
+- Floor.
+- Room number.
+- Room name.
+- Room purpose.
+- Access requirements.
+- Whether it has a unique interior.
+- Entrances and exits.
+- NPC occupants.
+- Interactive objects.
+- Vertical connections.
+
+Every accessible room must be individually identifiable and actually explorable.
+
+Do not count an entire floor as one room.
+
+Do not count a doorway or sign as a completed room.
+
+## Room variety
+
+Populate the buildings with believable room types:
+- Individual bedrooms.
+- Shared bedrooms where appropriate.
+- Student lounges.
+- Bathrooms and washrooms.
+- Kitchens.
+- Study rooms.
+- Faculty offices.
+- Teacher preparation rooms.
+- Classrooms.
+- Archives.
+- Recreation rooms.
+- Storage rooms.
+- Laboratories.
+- Duel practice rooms.
+- Medical facilities.
+- Dining spaces.
+- Utility rooms.
+- Maintenance rooms.
+- Secret and restricted areas.
+
+Each room must have an appropriate layout, furniture, lighting, decorations, and interactive objects.
+
+Avoid repetitive empty rectangular interiors.
+
+Do not arbitrarily force every floor to have the same number of rooms. Design realistic room counts based on the building's purpose and architecture.
+
+However, every floor must contain a meaningful number of explorable spaces where appropriate.
+
+## Floor navigation
+
+Implement and verify:
+- Functional staircases.
+- Functional elevators.
+- Ladders.
+- Service stairs.
+- Escalators where appropriate.
+- Restricted access points.
+- Basement access.
+- Rooftop access where appropriate.
+
+Players must be able to physically navigate between floors using the actual building's vertical connections.
+
+Display readable room numbers, floor indicators, and directional signage.
+
+Preserve existing personal room customization and saved decorations.
+
+---
+
+# PART 3 — ENTRANCE EXAM & DORM PLACEMENT
+
+The initial Entrance Examination must determine the player's starting dorm placement.
+
+Do not automatically place every new character into the same dorm.
+
+Use the existing Entrance Exam and evaluate actual player performance.
+
+Consider:
+- Duel performance.
+- Understanding of duel mechanics.
+- Strategic decision-making.
+- Victory or defeat.
+- Exam-specific objectives.
+- Performance during important exam situations.
+
+Create meaningful scoring thresholds.
+
+Suggested placement structure:
+- Exceptional performance: Obelisk Blue.
+- Strong performance: Ra Yellow.
+- Developing performance: Slifer Red.
+
+Do not make Obelisk placement impossible or grant it to everyone.
+
+## Persistent dorm placement
+
+The result must determine:
+- Starting dormitory.
+- Assigned personal bedroom.
+- Dorm-specific dialogue.
+- Dorm uniform identity.
+- Dorm activities.
+- Dorm NPC interactions.
+- Dorm quests.
+- Dorm rivalries.
+- Dorm standings.
+- Dorm competitions.
+- Relevant story reactions.
+
+The player's placement must persist throughout the campaign.
+
+## Personal dorm room
+
+Every enrolled player must receive an individual persistent bedroom.
+
+This is mandatory.
+
+The room must:
+- Be assigned through the player's dorm placement.
+- Be individually accessible.
+- Contain a bed, desk, wardrobe, storage, and suitable furniture.
+- Support existing room customization.
+- Preserve decorations and upgrades.
+- Have a working sleep interaction.
+- Connect to existing inventory and personal menus.
+
+Do not assign the player a generic NPC bedroom.
+
+Do not overwrite the existing student dorm room customization system.
+
+If the player is assigned to another dorm, use that dorm's own room system.
+
+Existing characters must retain their established dorm placement unless they explicitly enter a valid reassignment process.
+
+---
+
+# PART 4 — SCHOOL-WIDE REPUTATION
+
+Implement a persistent school-wide reputation system.
+
+Keep it separate from:
+- Individual NPC bonds.
+- Teacher approval.
+- Competitive rank.
+- Dorm placement.
+- Dorm Cup standings.
+
+These systems can influence each other but must not be treated as identical values.
+
+## Reputation sources
+
+Positive:
+- Winning official duels.
+- Winning ranking examinations.
+- Winning tournaments.
+- Helping students.
+- Completing school activities.
+- Attending classes.
+- Completing faculty requests.
+- Demonstrating sportsmanship.
+- Completing story achievements.
+- Supporting the player's dorm.
+
+Negative:
+- Repeatedly breaking school rules.
+- Being caught outside after curfew.
+- Losing important official challenges.
+- Abandoning accepted official commitments.
+- Certain story decisions.
+- Dishonorable conduct where supported.
+
+Do not punish harmless exploration or optional activities.
+
+## Reputation consequences
+
+NPCs should react to reputation.
+
+Examples:
+- Respected students receive congratulations.
+- Popular students receive invitations and challenges.
+- Low-reputation students may experience skepticism or teasing.
+- Teachers may trust responsible students more.
+- Rivals may challenge students gaining recognition.
+
+Create clearly named reputation tiers with visible progression.
+
+Display reputation through the PDA.
+
+Explain why reputation changes occur.
+
+---
+
+# PART 5 — TEACHER APPROVAL & FACULTY RELATIONSHIPS
+
+Implement separate approval values for individual faculty members.
+
+Teachers should react to:
+- Attendance.
+- Punctuality.
+- Academic performance.
+- Duel performance.
+- Dialogue choices.
+- Curfew behavior.
+- Faculty assignments.
+- Helping students.
+- Story decisions.
+
+Different teachers should value different characteristics.
+
+Examples:
+- Academic achievement.
+- Discipline.
+- Strong duel performance.
+- Helping other students.
+- Responsible behavior.
+
+Teacher approval must not simply copy school-wide reputation.
+
+A student can be popular but disliked by a particular teacher.
+
+A quiet student can have excellent faculty relationships.
+
+## Teacher approval consequences
+
+Approval can influence:
+- Curfew warnings.
+- Disciplinary consequences.
+- Special classes.
+- Faculty quests.
+- Recommendations.
+- Card rewards.
+- Story dialogue.
+- Access to certain facilities.
+
+High approval must not grant unlimited immunity.
+
+---
+
+# PART 6 — 10 PM CURFEW & TEACHER NIGHT PATROLS
+
+Implement an official Academy curfew at 10:00 PM.
+
+Use the existing game clock and day-night system.
+
+Do not create a second clock.
+
+After 10 PM:
+- Students are expected to return to their assigned dormitories.
+- Teachers begin or intensify nighttime patrols.
+- Certain Academy facilities become restricted.
+- Students should generally be in authorized dormitory areas.
+
+The player must still be allowed to explore at night.
+
+Do not automatically teleport the player to their room.
+
+Enforce curfew through faculty supervision and meaningful interactions.
+
+## Teacher patrol distribution
+
+There must generally be at least one supervising teacher or authorized faculty member assigned to each occupied dormitory floor during curfew hours.
+
+Examples:
+- Slifer Red Ground Floor.
+- Ra Yellow Floors 1–3.
+- Obelisk Boys Floors 1–5.
+- Obelisk Girls Floors 1–4.
+
+The Main Academy and restricted facilities must also have appropriate nighttime security.
+
+Do not place all supervisors on the ground floor.
+
+Use the actual building registry and floor maps.
+
+Use the existing 112 NPC population wherever possible.
+
+Do not create duplicate teachers unnecessarily.
+
+## Patrol behavior
+
+Teachers must:
+- Follow functional patrol routes.
+- Move through appropriate hallways.
+- Inspect common areas.
+- Respond to nearby students.
+- Detect the player within appropriate interaction range.
+- Avoid walking through walls or furniture.
+- Avoid blocked tiles and inaccessible floors.
+
+Story-critical NPC positions must take priority over generic patrol behavior.
+
+## Curfew questioning
+
+When a teacher encounters the player outside an authorized location after 10 PM, initiate a contextual conversation.
+
+Example:
+
+Teacher: "It's past ten o'clock. Students are supposed to be in their dormitories. Care to explain why you're wandering around?"
+
+Provide dialogue choices such as:
+- Apologize and return to the room.
+- Explain that something important needs attention.
+- Ask permission to remain outside.
+- Give a dishonest excuse where supported.
+- Respond disrespectfully.
+
+The outcome must depend on:
+- Teacher approval.
+- Previous curfew violations.
+- School-wide reputation.
+- The player's explanation.
+- Whether the player has an authorized reason to be outside.
+
+## Consequences
+
+Possible outcomes:
+- Warning.
+- Request to return to the dorm.
+- Small teacher approval reduction.
+- Minor school reputation loss for repeated violations.
+- Disciplinary assignment.
+- Temporary restrictions on certain activities.
+- Leniency for a first offense or legitimate reason.
+
+Escalate gradually:
+
+1. First offense: warning.
+2. Repeated offense: reduced approval or minor discipline.
+3. Continued violations: formal disciplinary consequences.
+
+Do not permanently block story progression because of a minor curfew violation.
+
+## Authorized nighttime activity
+
+Allow:
+- Returning to the player's room.
+- Visiting authorized dorm common areas.
+- Scheduled nighttime events.
+- Approved faculty assignments.
+- Required story missions.
+- Quest-specific nighttime exploration.
+
+A story mission must never become impossible because a generic teacher patrol blocks progress.
+
+---
+
+# PART 7 — OFFICIAL COMPETITIVE SCHOOL RANKINGS
+
+Expand the existing Academy Rankings system.
+
+Do not create a disconnected second ranking menu.
+
+Competitive rank must remain separate from dorm placement.
+
+Dorm placement determines where the player lives.
+
+Competitive rank determines the player's standing as a duelist.
+
+## Ranking progression
+
+Display:
+- Current rank.
+- Previous rank.
+- Ranking points.
+- Position among eligible students.
+- Promotion requirements.
+- Available rank-up examinations.
+- Recent official results.
+- Upcoming challenges.
+
+Create a meaningful hierarchy:
+- New students.
+- Developing duelists.
+- Established duelists.
+- Elite duelists.
+- Top-ranked Academy competitors.
+
+The exact labels and number of tiers should fit the existing Academy lore and system.
+
+Higher ranks must require increasingly difficult opponents and consistent performance.
+
+Do not allow one ordinary duel to advance the player from the bottom to the top.
+
+---
+
+# PART 8 — NPC-INITIATED RANK-UP CHALLENGES
+
+NPCs must periodically challenge the player.
+
+Possible triggers:
+- Reaching a new rank.
+- Winning several official duels.
+- A rival noticing the player's progress.
+- A higher-ranked student defending their position.
+- A scheduled examination.
+- A story event introducing a rivalry.
+
+Use existing characters and relationships.
+
+Do not randomly assign challenges to unrelated characters.
+
+## Challenge presentation
+
+Display:
+- Challenger identity.
+- Current rank.
+- Rank being contested.
+- Stakes.
+- Victory rewards.
+- Defeat consequences.
+- Whether the challenge is optional or mandatory.
+
+The player must explicitly accept or decline.
+
+Do not force the player into an unexpected duel.
+
+## Winning
+
+Winning an official challenge may grant:
+- Competitive promotion.
+- Ranking points.
+- Authentic cards.
+- Booster packs.
+- Duel accessories.
+- Currency.
+- Cosmetics.
+- NPC respect.
+- Teacher recognition.
+- New challenges.
+- Special quests.
+
+Use authentic card records and existing reward systems.
+
+Never invent card names, passcodes, or effects.
+
+## Losing
+
+Depending on the challenge:
+- Lose ranking points.
+- Lose a competitive position.
+- Fall back to a previous rank.
+- Receive a rematch opportunity.
+- Trigger appropriate NPC reactions.
+- Experience a small reputation change where justified.
+
+IMPORTANT:
+
+Ordinary competitive rank challenges must not automatically change dorm placement.
+
+Dorm demotion must be tied to a specifically defined formal dorm-standing examination.
+
+For example:
+- An Obelisk student who fails a formal dorm-standing examination may be demoted to Ra.
+- A Ra student who fails the appropriate examination may be demoted to Slifer.
+
+Clearly explain the rules before the player accepts such an examination.
+
+Do not unexpectedly remove the player from their personal room.
+
+## Declining
+
+Declining ordinary optional challenges must not automatically be punished.
+
+Consider:
+- School reputation.
+- Current competitive rank.
+- Challenger relationship.
+- Whether the challenge is casual or official.
+- Previous accepted commitments.
+
+A highly respected student declining a casual duel may experience no penalty.
+
+Repeatedly avoiding formal obligations may affect competitive standing if clearly communicated.
+
+Never punish the player merely for declining an ordinary optional duel.
+
+---
+
+# PART 9 — PLAYER-INITIATED CHALLENGES
+
+The player must be able to actively challenge higher-ranked students.
+
+Integrate this into the existing Academy Rankings interface and appropriate NPC interactions.
+
+Allow the player to:
+- Browse eligible higher-ranked NPCs.
+- Inspect their rank.
+- Inspect challenge requirements.
+- View availability.
+- Request official ranking duels.
+- Review pending requests.
+- Withdraw where appropriate.
+
+Use actual existing NPCs and assigned decks.
+
+Do not generate fake opponent identities.
+
+## Eligibility
+
+Requirements may include:
+- Minimum current rank.
+- Minimum reputation.
+- Story progression.
+- Previous examination completion.
+- Number of official victories.
+- Relationship thresholds.
+
+Display all requirements.
+
+Use sensible cooldowns and rematch restrictions.
+
+## Promotion
+
+A successful eligible challenge must:
+- Update ranking points.
+- Update rank when requirements are met.
+- Unlock appropriate rewards.
+- Update NPC reactions.
+- Trigger promotion notifications.
+- Record the result in ranking history.
+
+---
+
+# PART 10 — CAMPUS-WIDE RANKING EVENTS & SPECTATOR SYSTEM
+
+Introduce recurring Academy competitive events.
+
+Use the existing Main Duel Arena and other appropriate venues.
+
+Examples:
+- Weekly Academy Ranking Exhibition.
+- Inter-Dorm Duel Showcase.
+- Student Challenger Tournament.
+- Elite Duelist Exhibition.
+- Faculty Demonstration.
+- Dorm Championship Finals.
+- Seasonal Academy Grand Tournament.
+
+## Event scheduling
+
+Integrate with the existing:
+- Day-of-week system.
+- Game clock.
+- Weather.
+- Academy calendar.
+- NPC schedules.
+
+Events must occur on a sensible rotating schedule.
+
+Announce them through:
+- PDA.
+- Academy notice boards.
+- Dorm bulletin boards.
+- NPC dialogue.
+- Campus announcements.
+- Event signage.
+
+## Event presentation
+
+When an event begins:
+- Populate arena seating with spectators.
+- Position students and faculty.
+- Add announcer dialogue.
+- Display participants.
+- Show brackets or match information.
+- Use appropriate arena presentation.
+- Start actual exhibition duels.
+
+Do not simply display text claiming that an event is occurring.
+
+## NPC-versus-NPC duels
+
+Scheduled NPC exhibitions must:
+- Use actual NPC identities.
+- Use their existing assigned decks.
+- Resolve through the existing duel engine.
+- Record results.
+- Update appropriate rivalries.
+- Avoid interrupting active story missions.
+
+Where possible, allow the player to watch a proper spectator presentation.
+
+Do not pretend the player controls either NPC.
+
+## Spectator rewards
+
+Attending may grant small optional rewards:
+- Small currency amounts.
+- Minor reputation recognition.
+- Event participation rewards.
+- Collectible event records.
+- Occasional modest card rewards.
+
+Do not make spectator attendance the dominant progression method.
+
+### ABSOLUTELY NO PENALTY FOR MISSING OPTIONAL EVENTS
+
+Missing an ordinary exhibition must never:
+- Lower rank.
+- Reduce school reputation.
+- Reduce teacher approval.
+- Damage NPC relationships.
+- Block story content.
+
+Spectating is optional.
+
+Only clearly communicated mandatory commitments may have their own consequences.
+
+---
+
+# PART 11 — DORM LIFE & INTER-DORM COMPETITION
+
+Make dorm identity matter.
+
+Each dorm should have:
+- Its own students.
+- Common areas.
+- Bulletin boards.
+- Activities.
+- Rivalries.
+- Dorm standings.
+- Dorm-specific dialogue.
+- Dorm-specific quests.
+
+Expand the existing Dorm Cup system.
+
+The player should be able to:
+- Represent their dorm.
+- Duel rival dorm students.
+- Watch dorm competitions.
+- Complete dorm activities.
+- Earn contribution points.
+- Unlock dorm-specific recognition.
+
+NPC personalities should vary.
+
+Do not make every Slifer, Ra, or Obelisk student behave identically.
+
+---
+
+# PART 12 — NPC SCHEDULES & WORLD SIMULATION
+
+Use the existing 112 NPCs as the primary foundation.
+
+Update schedules for:
+- Classes.
+- Breakfast.
+- Lunch.
+- Study periods.
+- Dorm activities.
+- Practice duels.
+- Ranking challenges.
+- Campus tournaments.
+- Evening recreation.
+- Curfew.
+- Night patrols.
+- Weekend activities.
+- Weather.
+- Story events.
+
+Students should move between appropriate locations.
+
+Teachers should move between classrooms, offices, and patrol routes.
+
+Duelists should practice in arenas.
+
+Students should gather for scheduled exhibitions.
+
+Dorm residents should return to their assigned buildings at night.
+
+Use valid closed patrol routes.
+
+Prevent:
+- Wall clipping.
+- Blocked movement.
+- NPC overlaps.
+- Invalid warps.
+- Inaccessible floors.
+- Retired map references.
+- Conflicts with story NPCs.
+
+When an event begins, appropriate NPCs should travel to the event venue and return to their normal routines afterward.
+
+---
+
+# PART 13 — PDA, MENUS & NOTIFICATIONS
+
+Integrate the new systems into the existing interfaces.
+
+Do not create duplicate menus.
+
+## Student Profile
+- Assigned dorm.
+- Personal room.
+- School reputation.
+- Teacher approval overview.
+- Competitive rank.
+- Ranking points.
+- Recent results.
+
+## Academy Rankings
+- Current rank.
+- Promotion requirements.
+- Eligible opponents.
+- Pending challenges.
+- Ranking history.
+- Upcoming examinations.
+
+## Dormitory
+- Dorm information.
+- Personal room.
+- Dorm activities.
+- Dorm Cup standings.
+- Dorm notices.
+- Dorm events.
+
+## Faculty & Discipline
+- Teacher relationships.
+- Teacher approval.
+- Curfew rules.
+- Curfew history.
+- Warnings.
+- Disciplinary tasks.
+
+## Campus Events
+- Upcoming events.
+- Locations.
+- Participants.
+- Brackets.
+- Spectator rewards.
+
+Notifications should cover:
+- New challenges.
+- Challenge outcomes.
+- Promotions and demotions.
+- Tournament announcements.
+- Faculty warnings.
+- Curfew violations.
+- New event availability.
+
+Avoid notification spam.
+
+---
+
+# PART 14 — STORY CAMPAIGN INTEGRATION
+
+Integrate the new systems with:
+- All 80 campaign missions.
+- All 30 character episodes.
+- Three existing endings.
+- All 16 post-game contracts.
+
+The Entrance Exam must establish initial dorm placement.
+
+Story dialogue should acknowledge it.
+
+Some missions should naturally introduce:
+- Ranking examinations.
+- Dorm rivalries.
+- Faculty recognition.
+- Tournaments.
+- Student challenges.
+
+Story decisions may affect:
+- Teacher approval.
+- School reputation.
+- NPC relationships.
+- Competitive opportunities.
+- Dorm dialogue.
+- Tournament access.
+
+Do not rewrite the established main campaign or alter the identities of the three endings.
+
+No generic schedule, curfew, challenge, or tournament may block a required story event.
+
+---
+
+# PART 15 — NEXT-GENERATION HOLOGRAPHIC DUEL MONSTER SYSTEM
+
+## CORE VISION
+
+The existing combat presentation is too static.
+
+The ultimate goal is to make Duelist Unbound feel like an actual holographic Yu-Gi-Oh! duel.
+
+When a monster is summoned, its holographic manifestation should materialize above its actual card zone.
+
+When it attacks, the monster should perform a visible attack animation and produce an appropriate attack effect that travels toward its target.
+
+The physical card remains the authoritative game object.
+
+The hologram is the visual manifestation of that monster.
+
+Use Yu-Gi-Oh! Reborn's more dynamic combat presentation as a general reference for improving card-to-card attack interactions, while pursuing a much more ambitious holographic presentation.
+
+Do not copy protected assets or simply reproduce another game's interface.
+
+Build an original GX-inspired holographic battle presentation.
+
+## IMPORTANT TECHNICAL REALITY
+
+The project contains thousands of cards.
+
+Do not falsely promise thousands of fully modeled, custom-animated 3D monsters immediately.
+
+Build a scalable rendering and asset pipeline that can progressively support a high-quality monster collection.
+
+Use a hybrid strategy.
+
+### TIER 1 — FEATURED MONSTERS
+
+Prioritize high-detail 3D models with:
+- Custom geometry.
+- Detailed textures.
+- Appropriate proportions.
+- Rigged animation.
+- Idle animations.
+- Summon animations.
+- Attack animations.
+- Hit reactions.
+- Destruction animations.
+- Signature attacks where appropriate.
+
+Prioritize:
+- GX campaign bosses.
+- Starter deck aces.
+- Major story monsters.
+- Iconic monsters.
+- Frequently used monsters.
+- Important rival and protagonist monsters.
+
+Examples:
+- Elemental HERO Neos.
+- Elemental HERO Flame Wingman.
+- Elemental HERO Bladedge.
+- Cyber Dragon.
+- Blue-Eyes White Dragon.
+- Dark Magician.
+- Ancient Gear Golem.
+- Yubel.
+- Sacred Beasts.
+
+These are priority examples, not a restriction on the eventual collection.
+
+### TIER 2 — GENERAL MONSTER COLLECTION
+
+Support the wider collection through high-quality reusable 3D or 2.5D holographic presentations.
+
+Where suitable assets exist, use them.
+
+Provide:
+- Correct monster silhouette.
+- Appropriate proportions.
+- Animated idle presentation.
+- Generic attack animations.
+- Attribute-based effects.
+- Hit reactions.
+- Destruction presentation.
+- Distinct visual identities where supported.
+
+### TIER 3 — AUTHENTIC ARTWORK-BASED FALLBACK
+
+Where a genuine 3D model is unavailable, use the actual card artwork to create a layered holographic projection.
+
+Possible techniques:
+- Layered depth.
+- Parallax.
+- Particle effects.
+- Lighting.
+- Scan lines.
+- Controlled glow.
+- Subtle projection flicker.
+- Attribute-based energy.
+- Animated background separation.
+
+Do not stretch a flat card image and claim it is a fully modeled 3D monster.
+
+Do not display unrelated or incorrect monster models.
+
+Never fabricate official card artwork.
+
+The fallback must still look polished and intentional.
+
+---
+
+# PART 16 — HOLOGRAPHIC SUMMONING MANIFESTATION
+
+When a monster is Normal Summoned, Special Summoned, Flip Summoned, or Fusion Summoned:
+
+1. The card enters its correct field zone.
+2. Summoning energy gathers above the card.
+3. A holographic projection begins forming.
+4. The monster materializes.
+5. The monster performs an appropriate entrance animation.
+6. It settles into its battlefield position.
+7. The card remains visible in its actual zone.
+
+Different summon types should have appropriate presentations.
+
+Normal Summon:
+- Standard holographic manifestation.
+
+Special Summon:
+- More dramatic projection and energy formation.
+
+Flip Summon:
+- The concealed monster reveals itself and materializes.
+
+Fusion Summon:
+- Fusion energy and merging visual effects.
+- A more dramatic monster entrance.
+
+Do not change actual summon timing, summon requirements, or duel mechanics.
+
+The hologram must not appear before the duel engine confirms the summon.
+
+## Monster field presence
+
+Holograms must occupy positions corresponding to their actual monster zones.
+
+Support:
+- Player monster zones.
+- Opponent monster zones.
+- Multiple simultaneous monsters.
+- Large and small monster proportions.
+- Appropriate perspective.
+- Attack and Defense Position.
+- Face-down monsters remaining concealed until revealed.
+
+Large monsters should feel imposing.
+
+Do not allow holograms to cover:
+- Essential duel controls.
+- Player hand.
+- Life Point displays.
+- Phase indicators.
+- Chain response controls.
+- Essential card information.
+
+Adapt to responsive screen sizes.
+
+---
+
+# PART 17 — MONSTER IDLE, MOVEMENT & REACTIONS
+
+A summoned monster must not simply remain as a static image.
+
+Where supported by the model or presentation asset, implement:
+- Breathing.
+- Wing movement.
+- Floating.
+- Subtle body movement.
+- Energy pulses.
+- Eye or core illumination.
+- Weapon movement.
+- Elemental particles.
+- Environmental interaction.
+
+Different monster types should have appropriate behavior.
+
+Examples:
+- Dragons may hover or move their wings.
+- Spellcasters may float or gather magical energy.
+- Mechanical monsters may use mechanical idle motion.
+- Aquatic monsters may have flowing water effects.
+
+Do not force every monster into the same animation.
+
+Keep motion subtle when the monster is not attacking.
+
+---
+
+# PART 18 — ATTRIBUTE-BASED ATTACK PRESENTATION
+
+Integrate actual Yu-Gi-Oh! monster Attributes into the combat presentation.
+
+LIGHT:
+- Radiant golden-white beams.
+- Concentrated energy.
+- Bright impact bursts.
+
+DARK:
+- Purple-black projectiles.
+- Shadow waves.
+- Dark energy explosions.
+
+FIRE:
+- Fireballs.
+- Flame trails.
+- Heat distortion.
+- Burning impact effects.
+
+WATER:
+- Water projectiles.
+- Flowing energy waves.
+- Splashes.
+- Pressure bursts.
+
+WIND:
+- Slicing wind arcs.
+- Swirling gusts.
+- Compressed air projectiles.
+
+EARTH:
+- Rocky projectiles.
+- Ground shockwaves.
+- Stone fragments.
+- Seismic impacts.
+
+DIVINE:
+- Distinctive divine manifestation.
+- Powerful divine energy.
+- Special visual treatment.
+
+Read the actual Attribute from the card record.
+
+Do not guess an Attribute from the monster's name or artwork.
+
+If the Attribute is unavailable, use a neutral effect.
+
+These are visual treatments only. They must not change card mechanics.
+
+---
+
+# PART 19 — CARD-TO-CARD HOLOGRAPHIC COMBAT
+
+When a monster declares an attack:
+
+1. Highlight the attacking monster.
+2. Visually emphasize its selected target.
+3. The attacking hologram performs its attack animation.
+4. Its Attribute-based energy effect forms.
+5. The attack travels toward the actual target.
+6. The defending hologram reacts.
+7. An impact animation plays.
+8. The duel engine resolves the actual battle result.
+9. Damage indicators appear.
+10. The surviving monster returns to idle.
+11. A destroyed monster performs its destruction animation.
+
+The projectile must travel between actual field positions.
+
+Use direction-aware movement.
+
+Do not simply place a generic animation over the screen.
+
+The monster itself should perform the attack wherever its model or animation system supports it.
+
+## Signature attack examples
+
+Where supported by legitimate monster-specific presentation assets:
+- Blue-Eyes White Dragon charges and fires a powerful energy blast.
+- Dark Magician performs a distinctive magical attack.
+- Cyber Dragon launches a mechanical energy projectile.
+- Elemental HERO Flame Wingman performs an appropriate fiery attack.
+- Ancient Gear Golem delivers a heavy mechanical attack.
+
+These are visual examples, not new card effects.
+
+Do not invent card abilities.
+
+---
+
+# PART 20 — DAMAGE INDICATORS & LIFE POINT PRESENTATION
+
+The current floating negative-number presentation must no longer be the primary attack animation.
+
+The attack must visibly connect first.
+
+Only then should the damage or destruction indicator appear.
+
+Examples:
+- Monster destroyed.
+- Player takes Life Point damage.
+- Opponent takes Life Point damage.
+- Piercing damage.
+- Damage prevented.
+- Attack negated.
+- Monster protected from destruction.
+
+The actual duel engine must calculate every result.
+
+Never calculate damage separately in the visual layer.
+
+## Life Point animation
+
+When Life Points change:
+- Animate the displayed LP.
+- Show the actual amount lost or recovered.
+- Use clear visual feedback.
+- Avoid covering essential controls.
+- Prevent overlapping indicators.
+
+Displayed LP must always match the authoritative duel state.
+
+---
+
+# PART 21 — DEFENSE, NEGATION & DESTRUCTION
+
+The hologram system must respect actual duel effects.
+
+Examples:
+- Trap negates an attack: the incoming attack is intercepted or disrupted.
+- Defensive effect blocks an attack: show an appropriate barrier.
+- Monster protected from destruction: show its defensive reaction.
+- Damage prevented: show the impact without applying incorrect damage.
+- Monster destroyed by battle: show its destruction sequence before removal.
+- Attack redirected: redirect the visual effect only when the actual duel engine confirms the new target.
+
+A surviving monster must remain on the field.
+
+A destroyed monster must disappear only after the duel engine resolves its destruction.
+
+Do not visually destroy monsters that survive.
+
+Do not show a successful hit when the attack has been negated.
+
+Support:
+- Face-down monster reveal.
+- Battle-triggered effects.
+- Piercing damage.
+- Multiple attacks.
+- Direct attacks.
+- Opponent attacks.
+- Player attacks.
+- Damage prevention.
+- Destruction prevention.
+
+## Direct attacks
+
+When a monster attacks directly:
+- The monster performs its attack animation.
+- The attack travels toward the opponent's Life Point area.
+- An impact effect appears near the LP display.
+- The LP deduction animates after impact.
+
+Direct attacks should feel more impactful than ordinary card-to-card interactions.
+
+---
+
+# PART 22 — SPECIAL HOLOGRAM EFFECTS & MONSTER IDENTITIES
+
+Where the existing game supports monster identities or appropriate assets, allow signature visual presentations.
+
+Prioritize:
+- GX protagonist monsters.
+- Rival monsters.
+- Campaign boss monsters.
+- Fusion monsters.
+- Major archetype aces.
+- Legendary and special monsters.
+
+Create a reusable system so additional signature attacks and models can be introduced later.
+
+Do not force every monster to have a unique custom animation.
+
+Do not fabricate missing monster assets or claim nonexistent models are complete.
+
+The monster's identity, actual card record, and Attribute must remain accurate.
+
+---
+
+# PART 23 — HOLOGRAM TECHNOLOGY & VISUAL QUALITY
+
+The holograms should be recognizable as projected monsters.
+
+Use:
+- Semi-transparent holographic surfaces.
+- Scan-line patterns.
+- Controlled glow.
+- Light scattering.
+- Projection particles.
+- Energy pulses.
+- Subtle flickering.
+- Battlefield reflections where supported.
+- Summon circles or projection rings where appropriate.
+- Appropriate shadows and lighting.
+- Depth and perspective.
+
+Do not make all monsters so transparent that they are difficult to see.
+
+The result should resemble a believable Duel Academy holographic duel arena.
+
+The visual style must fit Yu-Gi-Oh! GX.
+
+Avoid generic fantasy game effects that have no relationship to the GX identity.
+
+---
+
+# PART 24 — PERFORMANCE, RENDERING & GRAPHICS SETTINGS
+
+This system must work in the actual browser environment used by the project.
+
+Do not assume unlimited GPU power.
+
+Implement:
+- Adaptive graphical quality.
+- Model level-of-detail.
+- Particle limits.
+- Animation quality settings.
+- Reduced-effects mode.
+- Summon animation speed settings.
+- Combat animation speed settings.
+- Optional animation skipping.
+- Graceful fallback when assets are missing.
+
+Avoid loading unnecessary high-detail models for monsters that are not on the field.
+
+Load and release assets appropriately.
+
+Prevent memory leaks and excessive rendering overhead.
+
+Maintain responsive duel controls.
+
+## Graphics options
+
+Where appropriate, provide:
+- Low.
+- Medium.
+- High.
+- Ultra, where the device supports it.
+- Reduced visual effects.
+- Faster combat animations.
+
+High-detail holograms must not be mandatory for devices that cannot support them.
+
+The duel must remain playable with lower-quality settings.
+
+---
+
+# PART 25 — DUEL ENGINE INTEGRATION & TECHNICAL ARCHITECTURE
+
+The duel engine remains authoritative.
+
+Do not build a second duel engine.
+
+Inspect the existing:
+- Duel renderer.
+- Card positions.
+- Field zones.
+- Summoning pipeline.
+- Attack declaration.
+- Target selection.
+- Battle resolution.
+- Chain resolution.
+- Effect pipeline.
+- Destruction pipeline.
+- Attribute metadata.
+- Animation architecture.
+
+Build a reusable rendering pipeline separating:
+
+1. Summon confirmation.
+2. Hologram creation.
+3. Model or projection loading.
+4. Materialization.
+5. Idle animation.
+6. Attack declaration.
+7. Attack animation.
+8. Projectile creation.
+9. Projectile movement.
+10. Impact detection.
+11. Target reaction.
+12. Actual battle result.
+13. LP presentation.
+14. Destruction or survival animation.
+15. Hologram removal when the monster leaves the field.
+
+Use actual field positions and responsive layouts.
+
+The visual layer must never:
+- Change duel outcomes.
+- Calculate damage independently.
+- Trigger damage twice.
+- Destroy a monster twice.
+- Skip valid response windows.
+- Desynchronize the field.
+- Delay chain resolution incorrectly.
+- Prevent the player from responding to legal effects.
+- Get stuck and lock the duel.
+
+The duel engine must remain the source of truth.
+
+---
+
+# PART 26 — IMPLEMENTATION ORDER
+
+Do not attempt to create thousands of models before establishing the actual system.
+
+## Academy systems
+
+1. Inspect existing building and floor registries.
+2. Complete room-by-room audit.
+3. Verify room accessibility and vertical traversal.
+4. Implement Entrance Exam-based dorm placement.
+5. Implement personal room assignment.
+6. Implement school-wide reputation.
+7. Implement teacher approval.
+8. Implement 10 PM curfew.
+9. Implement teacher patrols on occupied dormitory floors.
+10. Implement curfew questioning and consequences.
+11. Implement competitive school rankings.
+12. Implement NPC-initiated challenges.
+13. Implement player-initiated challenges.
+14. Implement formal dorm-standing examinations.
+15. Implement campus-wide events.
+16. Implement NPC-versus-NPC exhibitions.
+17. Implement spectator rewards.
+18. Integrate dorm competitions.
+19. Integrate PDA and notifications.
+20. Integrate save migrations and story progression.
+
+## Holographic duel systems
+
+1. Inspect the existing duel renderer and architecture.
+2. Establish the holographic rendering pipeline.
+3. Prove one real monster can materialize above its correct card zone.
+4. Implement idle animations.
+5. Implement summon animations.
+6. Implement attack animations.
+7. Implement Attribute-based projectiles.
+8. Implement impact and target reactions.
+9. Implement damage and LP presentation.
+10. Implement destruction and defensive reactions.
+11. Integrate with actual duel resolution.
+12. Implement featured monster models.
+13. Expand the supported monster collection progressively.
+14. Implement adaptive performance and graphics settings.
+15. Test multiple simultaneous holograms.
+
+### Required hologram milestone
+
+Before expanding the model collection, demonstrate one complete real gameplay sequence:
+
+- Summon an actual monster.
+- Materialize its hologram.
+- Display its idle animation.
+- Declare an attack.
+- Animate the monster attacking.
+- Send the correct Attribute-based attack effect toward its target.
+- Show the impact.
+- Display the actual damage result.
+- Animate the target's survival or destruction correctly.
+
+This must use the actual card database and duel engine.
+
+Do not stop at a static proof-of-concept.
+
+---
+
+# PART 27 — SAVE DATA & BACKWARD COMPATIBILITY
+
+Extend the existing save schema carefully.
+
+Persist:
+- Entrance Exam results.
+- Assigned dorm.
+- Personal room assignment.
+- School-wide reputation.
+- Individual teacher approval.
+- Curfew violation history.
+- Current competitive rank.
+- Ranking points.
+- Ranking history.
+- Accepted and declined challenges.
+- Challenge cooldowns.
+- Tournament results.
+- Event attendance.
+- Dorm contribution points.
+- Promotion and demotion history.
+
+Provide safe defaults for all new fields.
+
+Migrate every supported existing save version.
+
+IMPORTANT:
+- Existing characters must not repeat the Entrance Exam.
+- Existing dorm placements must remain intact.
+- Existing personalized rooms must not reset.
+- Existing NPC relationships must be preserved.
+- Existing campaign progress must remain intact.
+- Existing card collections and decks must not change.
+- Existing Endless Mode and Online Hub progress must remain intact.
+
+Do not reset existing saves to test the systems.
+
+Hologram assets and graphics settings must not corrupt or alter duel saves.
+
+---
+
+# PART 28 — REQUIRED AUTOMATED TESTING
+
+## Building and room tests
+- Every registered floor.
+- Every accessible room.
+- Room numbering.
+- Room entrances and exits.
+- Vertical connections.
+- Staircases.
+- Elevators.
+- Room-specific interactables.
+- Personal room persistence.
+
+## Entrance Exam tests
+
+Test strong, average, and weak performance.
+
+Confirm:
+- Correct dorm placement.
+- Correct personal bedroom.
+- Appropriate dialogue.
+- Save and reload persistence.
+
+## Curfew tests
+
+Test:
+- Before 10 PM.
+- Exactly 10 PM.
+- After 10 PM.
+- First violation.
+- Repeated violations.
+- High teacher approval.
+- Low teacher approval.
+- Authorized nighttime activity.
+- Story mission exemptions.
+- Different buildings and floors.
+
+Verify teacher patrol assignments on every occupied dormitory floor.
+
+## Ranking tests
+
+Test:
+- NPC-initiated challenges.
+- Player-initiated challenges.
+- Winning.
+- Losing.
+- Declining.
+- Promotion.
+- Demotion.
+- Challenge cooldowns.
+- Formal dorm-standing examinations.
+- Reputation consequences.
+
+Ordinary optional challenges must not unexpectedly demote the player.
+
+## Campus event tests
+
+Test:
+- Scheduling.
+- NPC-versus-NPC duels.
+- Spectator presentation.
+- Attendance rewards.
+- Missing optional events.
+- Event completion.
+- NPC return to normal schedules.
+
+Missing ordinary events must never cause penalties.
+
+## Holographic combat tests
+
+Test:
+- Normal Summon.
+- Special Summon.
+- Fusion Summon.
+- Flip Summon.
+- Multiple monsters simultaneously.
+- Player attacking.
+- Opponent attacking.
+- Direct attacks.
+- Monster surviving battle.
+- Monster destroyed by battle.
+- Face-down monster reveal.
+- Attack negated by Trap.
+- Destruction prevention.
+- Damage prevention.
+- Piercing damage.
+- Battle-triggered effects.
+- LIGHT attack.
+- DARK attack.
+- FIRE attack.
+- WATER attack.
+- WIND attack.
+- EARTH attack.
+- DIVINE attack.
+- Hologram disappearance when a monster leaves the field.
+- Monster returning from the Graveyard.
+- Responsive layouts.
+- Reduced graphics settings.
+- Missing-model fallback.
+
+Verify every visual result matches the actual duel engine.
+
+## Save tests
+
+Test:
+- New character.
+- Existing character.
+- Old save migration.
+- Dorm assignment.
+- Personal room customization.
+- Teacher relationships.
+- Curfew history.
+- Ranking history.
+- Tournament records.
+- Existing story progression.
+
+---
+
+# PART 29 — FULL REGRESSION AUDIT
+
+Verify that all previous systems remain functional.
+
+Confirm:
+- 3,239 card entries.
+- 3,186 Casual starting-deck-available cards.
+- 3,166 Competitive Retro Banlist starting-deck-available cards.
+- 53 Special Unlocks.
+- Five original starter decks.
+- Existing custom deck builder.
+- Existing authentic card artwork.
+- Existing duel engine.
+- Tribute Summoning.
+- Elemental HERO Bladedge tribute fix.
+- Existing chain resolution.
+- Existing card effects.
+- Existing card previews.
+- Existing battle timer.
+- All 80 campaign missions.
+- All 30 character episodes.
+- All three endings.
+- All 14 lore entries.
+- All 16 post-game contracts.
+- Existing maps and building connections.
+- Existing character customization.
+- Existing shops and inventory.
+- Existing NPC relationships.
+- Endless Mode.
+- Online Hub.
+- Existing save compatibility.
+
+Run:
+- Production build.
+- TypeScript checks.
+- Relevant automated tests.
+- Runtime checks.
+- Browser verification where available.
+
+If browser testing is unavailable, clearly state that.
+
+Do not claim manual testing, visual testing, or browser verification that did not occur.
+
+---
+
+# PART 30 — FINAL IMPLEMENTATION REPORT
+
+Provide a detailed report divided into TWO major sections.
+
+## A. LIVING DUEL ACADEMY
+
+Report:
+1. Verified building floor counts.
+2. Total accessible rooms.
+3. Room counts by building and floor.
+4. Unique room layouts.
+5. Functional vertical connections.
+6. NPC assignments by building and floor.
+7. Teacher patrol assignments after 10 PM.
+8. Curfew detection.
+9. Curfew questioning and consequences.
+10. Entrance Exam scoring and dorm placement.
+11. Personal room assignment and persistence.
+12. Reputation tiers.
+13. Teacher approval.
+14. Competitive ranking tiers.
+15. Promotion requirements.
+16. NPC-initiated challenges.
+17. Player-initiated challenges.
+18. Victory and defeat consequences.
+19. Formal dorm-standing examinations.
+20. Dorm demotion rules.
+21. Campus events.
+22. NPC-versus-NPC duels.
+23. Spectator rewards.
+24. Save migration.
+25. Automated test results.
+
+## B. HOLOGRAPHIC DUEL MONSTER SYSTEM
+
+Report:
+1. Rendering architecture.
+2. Whether actual 3D models are supported.
+3. Number of featured 3D monsters implemented.
+4. Number of monsters supported through other holographic presentations.
+5. Which monsters have custom summon animations.
+6. Which monsters have custom attack animations.
+7. Which Attributes have dedicated effects.
+8. Whether DIVINE has unique effects.
+9. Hologram idle animations.
+10. Summoning presentation.
+11. Card-to-card attack animations.
+12. Direct attack presentation.
+13. Target impact reactions.
+14. Damage and LP presentation.
+15. Destruction animations.
+16. Defensive and negation animations.
+17. Graphics settings.
+18. Performance results.
+19. Missing-model fallback.
+20. Actual combat test results.
+
+Clearly distinguish:
+- Fully implemented.
+- Partially implemented.
+- Data created but not connected.
+- Tested successfully.
+- Not tested.
+
+Do not report an asset as complete merely because its database entry or placeholder exists.
+
+---
+
+# FINAL NON-NEGOTIABLE REQUIREMENTS
+
+The Academy must function as a living school.
+
+The player's Entrance Exam must affect dorm placement.
+
+The player must receive their own persistent personal room.
+
+Teachers must actually patrol occupied dormitory floors after 10 PM.
+
+Teachers must question students found outside after curfew.
+
+Teacher approval and school reputation must influence the consequences.
+
+NPCs must actually challenge the player for competitive rank.
+
+The player must be able to actively challenge higher-ranked students.
+
+Winning and losing official examinations must have meaningful consequences.
+
+Formal dorm-standing examinations must be capable of changing dorm placement under clearly communicated rules.
+
+Campus-wide events must actually happen.
+
+NPCs must actually duel one another.
+
+The player must be able to spectate and receive small optional rewards.
+
+Missing ordinary optional events must never incur penalties.
+
+The duel presentation must evolve beyond static cards and floating damage numbers.
+
+Summoned monsters must progressively become actual animated holographic battlefield manifestations.
+
+The holograms must reflect the real monsters represented by the cards.
+
+Attacks must visually travel from the attacking monster to their actual targets.
+
+Damage indicators must appear after impact.
+
+The duel engine must remain authoritative at all times.
+
+Do not fabricate thousands of 3D models or claim AAA asset coverage that does not exist.
+
+Build a scalable foundation and prioritize high-quality featured monsters before expanding the collection.
+
+Preserve all previous work.
+
+Implement the actual features rather than stopping at plans, mockups, or database entries.
+
+The final result should make Duelist Unbound feel like both a living Yu-Gi-Oh! GX school and a visually exciting holographic dueling RPG.

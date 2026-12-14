@@ -1,0 +1,699 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: 'Silkscreen', monospace;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Hybrid Pokémon FireRed/Emerald × Yu-Gi-Oh! GX GBA Tokens */
+    --gba-cream: #f6f2e2;
+    --gba-cream-mid: #ebe4cb;
+    --gba-cream-dark: #d8cfa8;
+    --gba-navy: #142342;
+    --gba-navy-deep: #0b1326;
+    --gba-steel-dark: #1b3b66;
+    --gba-steel: #26568f;
+    --gba-steel-light: #4380c2;
+    --gba-steel-hi: #9bc5ef;
+    --gba-gold: #e8b931;
+    --gba-gold-dark: #a67a12;
+    --gba-gold-hi: #fff0a8;
+    --gba-ink: #182238;
+    --gba-muted: #4b5a75;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--gba-navy-deep);
+    color: var(--gba-ink);
+    overscroll-behavior: none;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ============================================================================
+ * AUTHENTIC HYBRID GBA DOUBLE-BEVEL FRAMES (FireRed/Emerald + GX Blue Steel)
+ * ============================================================================ */
+
+/* Primary FireRed/Emerald Cream-and-Navy Double Frame with GX steel inner lip */
+.gba-frame {
+  background-color: var(--gba-cream);
+  color: var(--gba-ink);
+  border: 3px solid var(--gba-navy);
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 0 0 4px var(--gba-steel),
+    inset 0 0 0 5px var(--gba-cream-dark),
+    0 0 0 2px #070c17,
+    0 8px 0 rgba(7, 12, 23, 0.35);
+}
+
+/* Compact GBA HUD / Banner Frame */
+.gba-hud-frame {
+  background-color: var(--gba-cream);
+  color: var(--gba-ink);
+  border: 2px solid var(--gba-navy);
+  box-shadow:
+    inset 0 0 0 2px var(--gba-steel-light),
+    inset 0 0 0 3px #ffffff,
+    0 0 0 2px #070c17,
+    0 4px 0 rgba(7, 12, 23, 0.35);
+}
+
+/* Recessed parchment sub-panel */
+.gba-inset {
+  background-color: var(--gba-cream-mid);
+  border: 2px solid #96a4bd;
+  box-shadow:
+    inset 2px 2px 0 rgba(20, 35, 66, 0.12),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Yu-Gi-Oh! GX Blue-Steel Header Plate with subtle pixel tech stripes & gold trim */
+.gba-steel-header {
+  background-color: var(--gba-steel);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+  color: #ffffff;
+  border-bottom: 3px solid var(--gba-navy);
+  box-shadow:
+    inset 0 2px 0 var(--gba-steel-hi),
+    inset 0 -2px 0 var(--gba-gold);
+}
+
+/* Dark GX Cyber-Grid Stage Backdrop (for sprite previews & duel intros) */
+.gba-tech-stage {
+  background-color: #0e1e38;
+  background-image:
+    linear-gradient(rgba(82, 165, 240, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82, 165, 240, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 3px solid var(--gba-navy);
+  box-shadow:
+    inset 0 0 0 2px #26568f,
+    0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Dark navy retro window variant (legacy rpg-frame alias upgraded to GX steel) */
+.rpg-frame {
+  background-color: #13233d;
+  color: #f8fafc;
+  border: 3px solid var(--gba-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--gba-steel-light),
+    0 0 0 3px #070c17,
+    0 8px 0 rgba(7, 12, 23, 0.45);
+}
+
+/* GBA Tactile Pixel Buttons */
+.gba-btn,
+.rpg-btn {
+  border: 2px solid var(--gba-navy);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(10, 18, 36, 0.32),
+    0 2px 0 #070c17;
+  transition: transform 60ms steps(2, end), filter 90ms ease;
+}
+
+.gba-btn:hover:not(:disabled),
+.rpg-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.gba-btn:active:not(:disabled),
+.rpg-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(10, 18, 36, 0.35),
+    0 0 0 #070c17;
+}
+
+.gba-btn-cream {
+  background-color: var(--gba-cream);
+  color: var(--gba-navy);
+}
+
+.gba-btn-steel {
+  background-color: var(--gba-steel);
+  color: #ffffff;
+}
+
+.gba-btn-gold {
+  background-color: var(--gba-gold);
+  color: var(--gba-navy-deep);
+}
+
+.gba-btn-red {
+  background-color: #c9232c;
+  color: #ffffff;
+}
+
+.gba-btn-blue {
+  background-color: #1f4e8c;
+  color: #ffffff;
+}
+
+.gba-btn-emerald {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.gba-tech-bg {
+  background-color: #0e1e38;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(56, 189, 248, 0.06) 0px,
+      rgba(56, 189, 248, 0.06) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(56, 189, 248, 0.06) 0px,
+      rgba(56, 189, 248, 0.06) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
+.gba-card-ticker {
+  background-color: #0d1a33;
+  color: #f8fafc;
+  border: 2px solid var(--gba-navy);
+  box-shadow:
+    inset 0 1px 0 var(--gba-steel-light),
+    inset 0 -1px 0 var(--gba-gold),
+    0 2px 0 #070c17;
+}
+
+/* Gold decorative corner rivet helper */
+.gba-rivet {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gba-gold);
+  border: 1px solid var(--gba-navy);
+  box-shadow: inset 1px 1px 0 var(--gba-gold-hi);
+}
+
+/* Pokémon Unbound-style dark slate ruled menu panel (matches GBA Missions Log screenshot) */
+.gba-unbound-panel {
+  background-color: #2c2d42;
+  color: #f8fafc;
+  border: 2px solid #090a12;
+  box-shadow:
+    inset 0 2px 0 #7078b0,
+    inset 0 -2px 0 #4a5180,
+    inset 2px 0 0 #5b6399,
+    inset -2px 0 0 #5b6399,
+    0 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+.gba-unbound-row {
+  border-bottom: 1px solid rgba(164, 174, 222, 0.22);
+}
+
+/* Crisp GBA handheld button cap prompt (e.g. A OK, B BACK, R TYPE from FireRed/Unbound) */
+.gba-key-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 15px;
+  padding: 0 3px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1;
+  color: #142342;
+  background-color: #f8fafc;
+  border: 1px solid #090a12;
+  box-shadow: inset 0 -1px 0 #94a3b8;
+}
+
+/* Subtle optional CRT/GBA LCD pixel grid overlay */
+.gba-lcd-overlay {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+/* Crisp pixel LP bar segment ticks (no gradients/blur) */
+.gba-lp-segments {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 9.5%,
+    rgba(7, 13, 28, 0.55) 9.5%,
+    rgba(7, 13, 28, 0.55) 10%
+  );
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * RETRO GBA STEPPED ANIMATIONS
+ * ============================================================================ */
+
+@keyframes rpg-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+.animate-rpg-bounce {
+  animation: rpg-bounce 0.65s steps(2, end) infinite;
+}
+
+@keyframes gba-blink {
+  0%, 54% {
+    opacity: 1;
+  }
+  55%, 100% {
+    opacity: 0.12;
+  }
+}
+.animate-gba-blink {
+  animation: gba-blink 1.05s steps(1, end) infinite;
+}
+
+@keyframes title-bounce {
+  0%, 100% {
+    transform: scale(1.035) translateY(0px);
+  }
+  50% {
+    transform: scale(1.035) translateY(-5px);
+  }
+}
+.animate-title-bounce {
+  transform: scale(1.035);
+  animation: title-bounce 1.45s ease-in-out infinite;
+}
+
+@keyframes prompt-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.animate-prompt-bounce {
+  animation: prompt-bounce 1.15s ease-in-out infinite;
+}
+
+@keyframes xenoverse-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+.animate-xenoverse-pulse {
+  animation: xenoverse-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes cursor-nudge {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+.animate-cursor-nudge {
+  animation: cursor-nudge 0.55s steps(2, end) infinite;
+}
+
+@keyframes gba-flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.animate-gba-flash {
+  animation: gba-flash 0.42s steps(5, end) forwards;
+}
+
+@keyframes banner-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  10%, 84% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+.animate-area-banner {
+  animation: banner-slide 3.2s steps(14, end) forwards;
+}
+
+@keyframes duel-slide-left {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.animate-duel-left {
+  animation: duel-slide-left 0.36s steps(9, end) forwards;
+}
+
+@keyframes duel-slide-right {
+  0% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.animate-duel-right {
+  animation: duel-slide-right 0.36s steps(9, end) forwards;
+}
+
+@keyframes speedlines-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 128px 0;
+  }
+}
+.gba-speedlines {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 24px,
+    transparent 24px,
+    transparent 64px
+  );
+  background-size: 128px 100%;
+  animation: speedlines-scroll 0.4s linear infinite;
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 2px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+.animate-gba-shake {
+  animation: screen-shake 0.28s steps(2, end);
+}
+
+@keyframes slash-sweep {
+  0% { opacity: 0; transform: scale(0.4) rotate(-32deg); }
+  30% { opacity: 1; transform: scale(1.15) rotate(-32deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(-32deg); }
+}
+.animate-gba-slash {
+  animation: slash-sweep 0.32s steps(6, end) forwards;
+}
+
+/* Live2D subtle breathing, sway & head-tilt rigging for portraits & tachie */
+@keyframes live2d-breathe {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-1.5px) rotate(-0.55deg) scale(1.012);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(0deg) scale(1.02);
+  }
+  75% {
+    transform: translateY(-1px) rotate(0.55deg) scale(1.01);
+  }
+}
+.animate-live2d {
+  animation: live2d-breathe 3.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes expr-pop {
+  0% { transform: scale(0.95) translateY(2px); }
+  45% { transform: scale(1.04) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+.animate-expr-pop {
+  animation: expr-pop 0.22s ease-out forwards;
+}
+
+@keyframes cutin-slice {
+  0% {
+    opacity: 0;
+    transform: translateX(-28%) skewX(-10deg) scaleY(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(0) skewX(-10deg) scaleY(1.04);
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(0) skewX(-10deg) scaleY(1);
+  }
+  100% {
+    opacity: 0.96;
+    transform: translateX(0) skewX(-10deg) scaleY(1);
+  }
+}
+.animate-cutin-slice {
+  animation: cutin-slice 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes card-settle {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-10px) scale(1.1);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-card-settle {
+  animation: card-settle 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-flip-reveal {
+  0% {
+    transform: perspective(500px) rotateY(90deg) scale(1.08);
+  }
+  55% {
+    transform: perspective(500px) rotateY(-10deg) scale(1.06);
+  }
+  100% {
+    transform: perspective(500px) rotateY(0deg) scale(1);
+  }
+}
+.animate-card-flip-reveal {
+  animation: card-flip-reveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-lunge-up {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-16px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-card-lunge-up {
+  animation: card-lunge-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-lunge-down {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(16px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-card-lunge-down {
+  animation: card-lunge-down 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-hit-flash {
+  0%, 100% {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  25% {
+    transform: translateX(-4px);
+    filter: brightness(1.5);
+  }
+  55% {
+    transform: translateX(4px);
+    filter: brightness(1.3);
+  }
+  80% {
+    transform: translateX(-2px);
+    filter: brightness(1.1);
+  }
+}
+.animate-card-hit {
+  animation: card-hit-flash 0.32s ease-out forwards;
+}
+
+@keyframes coin-spin-3d {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(900deg) scale(1.08);
+  }
+  100% {
+    transform: rotateY(1800deg) scale(1);
+  }
+}
+
+@keyframes coin-gold-flash {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.55);
+  }
+  38% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+.animate-coin-gold-flash {
+  animation: coin-gold-flash 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes coin-gold-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+.animate-coin-gold-ring {
+  animation: coin-gold-ring 0.62s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rpg-bounce,
+  .animate-gba-blink,
+  .animate-xenoverse-pulse,
+  .animate-cursor-nudge,
+  .animate-area-banner,
+  .gba-speedlines,
+  .animate-live2d,
+  .animate-cutin-slice,
+  .animate-prompt-bounce,
+  .animate-card-settle,
+  .animate-card-flip-reveal,
+  .animate-card-lunge-up,
+  .animate-card-lunge-down,
+  .animate-card-hit,
+  .animate-coin-gold-flash,
+  .animate-coin-gold-ring {
+    animation: none;
+  }
+  .animate-title-bounce {
+    animation: none;
+    transform: scale(1.035);
+  }
+}
+
+/* Crisp pixel scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gba-cream-dark);
+  border-left: 1px solid #96a4bd;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gba-steel);
+  border: 1px solid var(--gba-navy);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gba-steel-light);
+}
+
+/* Shinobi Striker style golden-orange vertical scrollbar */
+.shinobi-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.shinobi-scroll::-webkit-scrollbar-track {
+  background: #131c2e;
+  border: 1px solid #2b3c5c;
+  border-radius: 4px;
+}
+.shinobi-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f5b938 0%, #c87b16 100%);
+  border: 1px solid #131c2e;
+  border-radius: 4px;
+}
+.shinobi-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+}
+

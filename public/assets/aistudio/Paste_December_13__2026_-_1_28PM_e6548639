@@ -1,0 +1,1392 @@
+
+# PHASE 13 — THE LIVING ONLINE WORLD, MASSIVE MULTIPLAYER & COMPLETE ACADEMY EXPERIENCE
+
+## PRIMARY OBJECTIVE
+
+Expand Yu-Gi-Oh! GX: Duelist Unbound from its existing multiplayer foundation into a fully realized, persistent, living online RPG.
+
+Phase 12 established:
+- One canonical player character shared across Story, Online, and Endless.
+- Authenticated online identities.
+- Persistent online player records.
+- Multi-map online exploration.
+- Player synchronization.
+- Friends and parties.
+- Communication systems.
+- Server-authoritative PvP.
+- The gold Heads-or-Tails coin toss.
+- Card and DP trading.
+- Tournaments and seasonal challenges.
+
+DO NOT REBUILD THESE SYSTEMS FROM SCRATCH.
+
+Audit them, preserve them, and expand them.
+
+The purpose of Phase 13 is to make the Online World feel like an actual living Duel Academy experience rather than a collection of multiplayer menus.
+
+Players should be able to:
+- Freely explore Duel Academy Island with other players.
+- Encounter other real players throughout the world.
+- Participate in scheduled Academy activities.
+- Attend tournaments and exhibition duels.
+- Challenge other players and NPCs.
+- Visit shops and interact with online services.
+- Participate in social activities.
+- Form lasting friendships and rivalries.
+- Join clubs and organized groups.
+- Discover secrets and participate in world events.
+- Earn online rewards and cosmetic unlocks.
+- Build a recognizable online identity.
+
+The existing player-created character MUST remain the player's one canonical character.
+
+No second character creator.
+No duplicate cosmetic inventories.
+No separate Online character identity.
+
+The same appearance, name, clothing, and eligible shared inventory must carry across all modes.
+
+---
+
+# PART 1 — COMPLETE ONLINE WORLD AUDIT
+
+## 1. Inspect the Existing Online Architecture
+
+Before implementing anything, inspect:
+- server.ts
+- src/systems/canonicalCharacter.ts
+- src/systems/modeStorage.ts
+- src/systems/onlineClient.ts
+- src/components/OnlineHub.tsx
+- Existing multiplayer map systems.
+- WebSocket message handlers.
+- Authentication and session management.
+- Player persistence.
+- Party and friend systems.
+- Chat and moderation.
+- Duel matchmaking.
+- Online tournaments.
+- Trading.
+- Seasonal challenges.
+- Existing online maps and NPC schedules.
+
+Determine exactly what Phase 12 already implemented.
+
+Do not create duplicate features.
+
+Do not replace functional systems with mock implementations.
+
+Identify incomplete, placeholder, or insufficiently tested functionality and prioritize those areas.
+
+## 2. Establish a Complete Online World Architecture
+
+The Online World should have:
+- Persistent player identities.
+- Persistent player profiles.
+- Persistent world instances.
+- Multiple connected players.
+- Synchronized movement.
+- NPC populations.
+- Scheduled activities.
+- World events.
+- Social interactions.
+- Online progression.
+- Reliable map transitions.
+- Reconnection and recovery.
+
+The online world should continue functioning when individual players disconnect.
+
+Player departures must not reset the entire world.
+
+Do not falsely claim that the world remains active when no server process is running. Implement the persistence and scheduled-event architecture needed to restore the world when the service restarts.
+
+---
+
+# PART 2 — MASSIVE MULTIPLAYER SERVER CAPACITY
+
+## 3. Target Player Population
+
+A major goal of Duelist Unbound is to create an online Academy that feels populated by a substantial number of real players.
+
+Design the online architecture around the following target:
+
+**TARGET: 100 CONCURRENT PLAYERS PER CONNECTED WORLD INSTANCE.**
+
+This means one connected Duel Academy Island world shard should support approximately 100 concurrent players distributed throughout its connected maps.
+
+IMPORTANT DISTINCTION:
+
+100 players means 100 players across the connected world instance, NOT 100 players inside every individual building.
+
+The Academy Plaza, dormitories, harbor, beach, interiors, and other locations should all belong to the same connected world instance where appropriate.
+
+Players must be able to travel between these maps while retaining their online session.
+
+## 4. Capacity Development Targets
+
+Use these targets as development and performance goals:
+
+- Initial multiplayer verification: 10–25 simultaneous players.
+- Initial load-testing target: 50 simultaneous players.
+- Intended production capacity: 100 simultaneous players per world instance.
+- Future scalability target: stress-test 200+ simultaneous players per instance where infrastructure permits.
+
+Do not simply configure the server to accept 100 connections and declare the target complete.
+
+The server must actually process movement, synchronization, map transitions, NPC behavior, chat, and other relevant activity without unacceptable degradation.
+
+Measure actual performance.
+
+If the current hosting environment cannot support these targets, implement the architecture correctly and report the tested limits honestly.
+
+Do not fabricate load-test results.
+
+## 5. Multiple Connected World Instances
+
+Build a scalable world-sharding architecture.
+
+The player should experience Duel Academy as one enormous connected world, even when the backend operates multiple separate world instances.
+
+For example:
+
+- World Instance 1: up to the intended population capacity.
+- World Instance 2: another connected Academy population.
+- World Instance 3: another connected Academy population.
+- Additional instances created as population grows.
+
+Each instance must contain the connected Academy maps and their appropriate NPCs, events, and services.
+
+Players in separate instances should not accidentally interact with the wrong instance.
+
+Friends and parties should be able to join one another.
+
+Do not force players to manually choose a server every time they enter Online Mode.
+
+## 6. Map-Level Population Management
+
+Use sensible population management for individual areas.
+
+The following are initial design targets, NOT additional player capacity on top of the world instance's total capacity:
+
+| Area | Suggested local population target |
+|---|---:|
+| Main Academy Plaza | 50–100 |
+| Duel Arena during major events | Up to 100 |
+| Main Academy interior | 20–40 |
+| Dormitory districts | 20–40 |
+| Beach Cove | 20–50 |
+| Harbor | 20–50 |
+| Smaller remote locations | 10–30 |
+
+These values are soft area-density targets.
+
+Players should not be counted multiple times because they move between maps.
+
+Use appropriate spatial subscriptions, map visibility, and interest management so clients only receive the updates they need.
+
+When an area becomes crowded:
+- Use additional world instances where appropriate.
+- Keep parties together.
+- Prefer friends joining friends.
+- Avoid splitting active groups without warning.
+- Preserve safe transitions.
+- Prevent players from being placed into inaccessible or disconnected instances.
+
+Do not create arbitrary invisible walls simply to separate player populations.
+
+## 7. Instance Selection and Party Joining
+
+Implement:
+- Automatic instance assignment.
+- Friends joining friends.
+- Party-aware instance assignment.
+- Instance capacity checks.
+- Instance transfers.
+- Instance cleanup.
+- Reconnection to the previous instance where possible.
+- Recovery if an instance becomes unavailable.
+
+If a party enters a crowded area, attempt to keep the party together.
+
+If the instance is full, explain the situation and provide an alternative.
+
+Never silently split a party.
+
+## 8. Server Performance and Scaling
+
+Audit:
+- WebSocket connection management.
+- Player movement updates.
+- Server CPU usage.
+- Memory usage.
+- NPC update frequency.
+- Map subscriptions.
+- Chat broadcasts.
+- Duel synchronization.
+- Instance management.
+- Database writes.
+
+Do not broadcast every player and NPC update to every connected player.
+
+Use efficient interest management based on map, instance, and relevant proximity.
+
+The architecture should allow multiple server processes or world workers when supported by the deployment environment.
+
+Do not assume that adding more instances automatically increases capacity if all instances share one overloaded process.
+
+Measure the actual bottlenecks.
+
+---
+
+# PART 3 — MAKE DUEL ACADEMY FEEL ALIVE ONLINE
+
+## 9. Populate the Online Academy
+
+Use the existing reconstructed Duel Academy Island.
+
+Do not replace it with generic multiplayer maps.
+
+Online areas should include:
+
+- Main Academy Plaza.
+- Main Academy Citadel.
+- Lecture Hall areas.
+- Academy Cafeteria.
+- Academy Library.
+- Duel Arena.
+- Slifer Red Dorm.
+- Ra Yellow Dorm.
+- Obelisk Boys' Chateau.
+- Obelisk Girls' Villa.
+- Harbor.
+- Suspension Bridge.
+- Beach Cove.
+- Forest Lake.
+- Spirit Cavern.
+- Volcano Ridge.
+- Infirmary Cape.
+- Abandoned Dorm.
+- Existing remote areas and regional locations.
+
+Make each area feel occupied and active.
+
+Players should encounter:
+- Other online players.
+- Students.
+- Teachers.
+- Academy staff.
+- Shopkeepers.
+- Competitive duelists.
+- Club members.
+- Event participants.
+- Visitors.
+- Story-relevant NPCs where appropriate.
+
+Preserve the existing 112 NPCs and their established schedules.
+
+Do not randomly scatter NPCs around the map.
+
+Their placement must reflect their roles, activities, and locations.
+
+## 10. Online Player Population
+
+Create a convincing multiplayer population system.
+
+Players should appear in the correct maps and instances.
+
+Display:
+- Their canonical character appearance.
+- Character name.
+- Selected online title.
+- Optional achievement emblem.
+- Appropriate movement animations.
+- Duelist status where relevant.
+
+Support:
+- Walking.
+- Running.
+- Idle animations.
+- Direction changes.
+- Interaction animations.
+- Sitting where supported.
+- Duel initiation.
+- Victory and defeat animations where supported.
+
+Synchronize player positions efficiently.
+
+Use interpolation to avoid choppy movement.
+
+Prevent:
+- Ghost players.
+- Duplicate players.
+- Stale player positions.
+- Teleporting caused by synchronization errors.
+- Players appearing in the wrong instance.
+- Movement through blocked geometry.
+- Players remaining visible after disconnecting.
+
+## 11. Online NPC Behavior
+
+Make the existing Academy NPC population feel alive in Online Mode.
+
+Reuse the existing NPC schedule and behavior systems.
+
+NPCs should:
+- Walk between destinations.
+- Attend classes.
+- Visit cafeterias.
+- Explore the campus.
+- Visit dormitories.
+- Practice dueling.
+- Watch exhibition matches.
+- Visit shops.
+- Participate in events.
+- Return to their dorms.
+- Follow appropriate nighttime routines.
+
+Preserve weekday, weekend, weather, and day/night schedules.
+
+Do not make every NPC stand motionless in one location.
+
+Do not make NPCs constantly wander without purpose.
+
+Use their existing personalities, dorm assignments, occupations, and relationships when determining behavior.
+
+## 12. NPC Interactions
+
+Allow online players to interact with appropriate NPCs.
+
+Support:
+- Dialogue.
+- Duel challenges.
+- Shop interactions.
+- Event information.
+- Academy information.
+- Training opportunities.
+- Daily activities.
+- Optional rewards.
+- Character-specific interactions.
+
+Where appropriate, NPCs should recognize a player's Online profile and previous online interactions.
+
+However, do not allow Online Mode interactions to overwrite Story Mode NPC bonds, campaign flags, or story progression.
+
+Online NPC relationships must be separate from Story Mode relationships.
+
+## 13. Online NPC Duelists
+
+Create a meaningful population of NPC duelists.
+
+Support:
+- Beginner duelists.
+- Intermediate duelists.
+- Advanced duelists.
+- Elite duelists.
+- Specialist duelists.
+- Tournament challengers.
+- Rare roaming opponents.
+- Event-specific opponents.
+
+Use actual cards from the existing card database.
+
+Use valid decks.
+
+Use the existing duel engine.
+
+Do not invent cards or substitute fictional effects.
+
+Opponent difficulty should come from deck quality, strategy, decision-making, and legal gameplay—not unfair LP inflation.
+
+Give NPC duelists recognizable personalities and distinct strategies.
+
+NPC duels should support:
+- Appropriate match rules.
+- The existing gold coin toss.
+- Valid duel initialization.
+- Match results.
+- Appropriate online rewards.
+
+---
+
+# PART 4 — REAL-TIME MULTIPLAYER AND SOCIAL SYSTEMS
+
+## 14. Player Interaction
+
+Allow players to interact with other players through contextual options.
+
+Include:
+- View Profile.
+- Add Friend.
+- Invite to Party.
+- Challenge to Duel.
+- Invite to Private Duel.
+- Invite to Trade.
+- Inspect Public Duelist Information.
+- Report Player.
+- Block Player.
+
+Interactions must respect privacy and block settings.
+
+## 15. Friend and Party Systems
+
+Preserve and expand the Phase 12 systems.
+
+Implement:
+- Friend requests.
+- Friend acceptance and removal.
+- Online/offline status.
+- Party invitations.
+- Party management.
+- Party leader.
+- Party member list.
+- Party travel.
+- Party disbanding.
+
+Allow players to explore the island together.
+
+Party members should remain synchronized during map transitions.
+
+If a party member cannot enter a particular story-locked area, handle the restriction clearly without breaking the party.
+
+## 16. Communication
+
+Preserve:
+- Local-area chat.
+- Party chat.
+- Private messages.
+- Global chat.
+- Quick emotes.
+
+Expand with:
+- Club chat.
+- Event chat.
+- Tournament announcements.
+- System notifications.
+
+Include:
+- Message validation.
+- Rate limiting.
+- Reporting.
+- Blocking.
+- Basic moderation protections.
+
+Do not allow blocked users to bypass communication restrictions.
+
+## 17. Academy Clubs
+
+Implement a persistent online club system.
+
+Players should be able to:
+- Browse clubs.
+- Join clubs.
+- Leave clubs.
+- Create clubs where permitted.
+- Invite other players.
+- View club members.
+- View club activity.
+- Establish club descriptions.
+- Select a club emblem.
+- Participate in club activities.
+
+Support club roles:
+- Club Leader.
+- Officer.
+- Member.
+
+Provide permissions for:
+- Invitations.
+- Member management.
+- Club announcements.
+- Event scheduling.
+- Club administration.
+
+Prevent unauthorized role changes.
+
+Club membership must persist across sessions.
+
+## 18. Club Activities
+
+Allow clubs to host:
+- Friendly tournaments.
+- Practice sessions.
+- Scheduled exhibitions.
+- Club-versus-club challenges.
+- Community events.
+
+Support organizational categories such as:
+- Deck-building club.
+- Competitive dueling club.
+- Casual dueling club.
+- Fusion strategy club.
+- Ritual strategy club.
+- Collection club.
+- Tournament club.
+
+Use the existing online duel infrastructure.
+
+These categories must not become separate card systems or duplicate progression systems.
+
+## 19. Social Hangouts
+
+Give players reasons to spend time together outside duels.
+
+Add interactive social locations and activities where appropriate:
+
+- Cafeteria seating.
+- Dorm common rooms.
+- Library study areas.
+- Beach hangouts.
+- Harbor meeting areas.
+- Campus courtyards.
+- Outdoor benches.
+- Club rooms.
+- Duel Arena spectator areas.
+
+Support contextual interactions such as:
+- Sit.
+- Stand.
+- Emote.
+- Wave.
+- Cheer.
+- Applaud.
+- Challenge.
+- Invite to party.
+- Join an activity.
+
+Use existing map furniture and interactable systems wherever possible.
+
+Do not add decorative furniture that blocks movement or has no functional purpose if it is intended to be interactive.
+
+## 20. Emotes and Social Expression
+
+Expand the existing quick-emote system.
+
+Include:
+- Wave.
+- Greeting.
+- Laugh.
+- Cheer.
+- Applause.
+- Thinking.
+- Confused.
+- Victory.
+- Defeat.
+- Duel challenge.
+- Follow me.
+- Wait.
+- Sit.
+- Dance where supported.
+
+Display emotes clearly above or near the player.
+
+Include rate limits.
+
+Do not allow emote spam to overwhelm the world.
+
+---
+
+# PART 5 — FULL ACADEMY EVENT SYSTEM
+
+## 21. Persistent Online Event Calendar
+
+Create a proper Online Academy Event Calendar.
+
+Events should run on a server-managed schedule.
+
+Support:
+- Daily events.
+- Weekly events.
+- Special events.
+- Seasonal events.
+- Tournament days.
+- Exhibition days.
+- Community activities.
+
+The event schedule must not depend on a single client remaining online.
+
+The server should determine event availability and state.
+
+Display:
+- Event name.
+- Location.
+- Start time.
+- Registration status.
+- Rules.
+- Rewards.
+- Participation requirements.
+- Current event status.
+
+Provide an in-game event calendar accessible through the Online Hub and PDA.
+
+Use a consistent server time source.
+
+Handle time zones and daylight-saving changes correctly when displaying event times.
+
+## 22. Campus-Wide Duel Exhibitions
+
+Expand the existing spectator duel system.
+
+Allow online players to:
+- Attend exhibition matches.
+- Watch NPC duels.
+- Watch player duels where permitted.
+- Join spectator areas.
+- View match information.
+- View duel progression.
+- Cheer and applaud.
+- Claim eligible spectator rewards.
+
+Use actual duel-engine execution.
+
+Spectators must receive properly redacted duel information.
+
+Never expose hidden opponent hands, decks, or face-down card identities.
+
+## 23. Online Academy Tournaments
+
+Expand the existing tournament infrastructure.
+
+Support:
+- Registration.
+- Participant limits.
+- Tournament check-in.
+- Bracket generation.
+- Round progression.
+- Match scheduling.
+- Match reporting.
+- Finals.
+- Champion announcements.
+- Rewards.
+- Tournament history.
+
+Support:
+- Single elimination.
+- Double elimination where feasible.
+- Round-robin events where appropriate.
+
+Allow players to spectate matches.
+
+Allow tournament organizers to monitor match status.
+
+Server authority must determine advancement and winners.
+
+Disconnects must follow clearly defined tournament rules.
+
+Do not award wins merely because a client reports victory.
+
+## 24. Special World Events
+
+Create world events that encourage players to explore the island.
+
+Examples:
+- Academy Festival.
+- Harbor Duel Exhibition.
+- Beach Tournament.
+- Dorm Competition.
+- Rare Duelist Appearance.
+- Special Card Hunt.
+- Academy Treasure Hunt.
+- Underground Challenge.
+- Volcano Ridge Challenge.
+- Mystery Duelist Event.
+
+Each event must have:
+- A real start and end state.
+- Clear objectives.
+- Appropriate map placement.
+- NPC participation where relevant.
+- Player participation.
+- Reward conditions.
+- Server-side completion validation.
+
+Events should be repeatable or rotate according to their design.
+
+Do not create events that are only static announcements.
+
+---
+
+# PART 6 — DORMITORY AND ACADEMY IDENTITY ONLINE
+
+## 25. Shared Character, Separate Mode Progression
+
+Preserve the canonical character architecture.
+
+The player's character appearance and identity remain shared.
+
+Story Mode dorm placement remains Story-specific.
+
+Online Mode must not change the player's Story Mode dorm assignment.
+
+However, Online Mode should provide a way to represent the player's dorm affiliation when appropriate.
+
+Use the player's existing Story dorm assignment if available.
+
+If no Story dorm assignment exists, allow an Online-only affiliation selection without creating a second character or modifying Story progression.
+
+Clearly distinguish:
+- Story Dorm.
+- Online Club.
+- Online Competitive Rank.
+
+Do not confuse these systems.
+
+## 26. Dorm Communities
+
+Create online dorm communities.
+
+Allow players to:
+- Meet other members.
+- Visit permitted dorm common areas.
+- Participate in dorm activities.
+- Join dorm exhibitions.
+- Participate in dorm-versus-dorm events.
+- View dorm leaderboards.
+- Earn online dorm participation rewards.
+
+Do not allow players to enter private dorm rooms or restricted areas without permission.
+
+Preserve existing floor layouts and access rules.
+
+## 27. Dorm Competitions
+
+Expand dorm competitions into online events.
+
+Support:
+- Slifer versus Ra.
+- Ra versus Obelisk.
+- Slifer versus Obelisk.
+- Multi-dorm tournaments.
+- Exhibition matches.
+- Dorm leaderboards.
+- Individual contributions.
+- Team rewards.
+
+Use actual completed matches to determine standings.
+
+Prevent duplicate reward claims.
+
+Keep online dorm competition standings separate from Story Mode Dorm Cup progression.
+
+---
+
+# PART 7 — ONLINE PROGRESSION AND REWARDS
+
+## 28. Online Duelist Progression
+
+Expand Online Mode progression.
+
+Support:
+- Duelist XP.
+- Online levels.
+- Competitive rating.
+- Rank divisions.
+- Seasonal progression.
+- Achievements.
+- Titles.
+- Cosmetic unlocks.
+
+Keep the existing MMR, RP, rank, division, and Online DP architecture.
+
+Do not replace existing progression without a migration plan.
+
+Do not inflate numbers artificially to make progression appear larger.
+
+## 29. Online Rewards
+
+Create a reward structure that encourages participation.
+
+Potential rewards:
+- Cards from the existing database.
+- Card sleeves.
+- Duel field cosmetics.
+- Player titles.
+- Character clothing.
+- Accessories.
+- Emblems.
+- Profile decorations.
+- Special cosmetic effects.
+- Currency.
+
+Use the existing canonical inventory.
+
+Any card reward must be a legitimate existing card.
+
+Do not invent new Yu-Gi-Oh! cards.
+
+Prevent repeated reward duplication.
+
+Make reward conditions visible before players participate.
+
+## 30. Daily and Weekly Online Activities
+
+Add rotating activities such as:
+- Complete a duel.
+- Win a duel.
+- Participate in a tournament.
+- Visit a designated island location.
+- Attend an exhibition.
+- Complete a club activity.
+- Play with a party.
+- Challenge an NPC duelist.
+- Participate in a world event.
+
+Use server-authoritative completion tracking.
+
+Do not penalize players for missing activities.
+
+Do not reset Story Mode or Endless Mode records.
+
+---
+
+# PART 8 — ONLINE WORLD EXPLORATION
+
+## 31. Exploration Activities
+
+Give players reasons to explore Duel Academy Island together.
+
+Add:
+- Hidden locations.
+- Environmental discoveries.
+- Optional exploration objectives.
+- Collectible discoveries.
+- Secret duelists.
+- Treasure hunts.
+- Special NPC encounters.
+- Scavenger challenges.
+
+Reuse existing world maps, landmarks, paths, interiors, and interactables.
+
+Do not create disconnected duplicate versions of existing locations.
+
+## 32. Multiplayer Exploration
+
+Support parties exploring together.
+
+Players should be able to:
+- Travel together.
+- Discover locations together.
+- Complete appropriate shared objectives.
+- Start cooperative activities.
+- Participate in group events.
+- Challenge roaming duelists.
+
+Shared objectives must be server-authoritative.
+
+Prevent a player from receiving rewards multiple times through repeated map transitions or reconnects.
+
+## 33. Transportation
+
+Make existing transportation systems functional in Online Mode.
+
+Preserve and expand:
+- Ferry travel.
+- Harbor connections.
+- Suspension Bridge.
+- Existing map warps.
+- Fast travel.
+- Supported elevators and vertical connections.
+
+Party travel should move the party safely.
+
+Do not break the existing world connectivity.
+
+---
+
+# PART 9 — ONLINE COMMUNICATION AND MODERATION
+
+## 34. Expand Communication
+
+Preserve existing:
+- Global chat.
+- Local chat.
+- Party chat.
+- Whisper messages.
+- Quick emotes.
+
+Add:
+- Club chat.
+- Event chat.
+- Tournament announcements.
+- System notifications.
+- Party status notifications.
+- Friend activity notifications.
+
+Provide appropriate privacy settings.
+
+## 35. Moderation and Safety
+
+Expand existing reporting and blocking.
+
+Support:
+- Report categories.
+- Report reason.
+- Server-side report storage.
+- Rate limits.
+- Blocked-player restrictions.
+- Chat moderation controls.
+- Mute options.
+- Account restrictions where authorized.
+- Moderator review architecture.
+
+Do not expose private reports to other players.
+
+Do not allow blocked users to bypass restrictions through party invitations, whispers, trades, or repeated duel requests.
+
+Do not implement automated punitive systems without clear validation and safeguards.
+
+---
+
+# PART 10 — REMOTE MULTIPLAYER DEPLOYMENT AND PERSISTENCE
+
+## 36. Audit Actual Remote Connectivity
+
+This is a critical requirement.
+
+Phase 12 verified two authenticated clients against a live server instance.
+
+That does NOT automatically prove that players on different networks can connect over the public internet.
+
+Audit the current deployment architecture.
+
+Determine:
+- Whether the server is locally hosted.
+- Whether external clients can reach it.
+- Whether WebSocket upgrades work through the deployment environment.
+- Whether sessions persist across reconnects.
+- Whether the server supports concurrent players.
+- Whether the deployment environment supports long-running WebSocket connections.
+- Whether persistent storage survives restarts and redeployments.
+
+Implement the missing infrastructure where possible.
+
+Do not claim remote multiplayer is complete unless separate clients on different external networks can actually connect.
+
+If external deployment requires credentials, hosting configuration, or user action, identify the exact requirement.
+
+Do not fabricate a public server address or pretend deployment has occurred.
+
+## 37. Persistent Database Architecture
+
+Audit the current JSON persistence approach.
+
+Determine whether `.data/online_players.json` and `.data/online_state.json` are appropriate for the intended player population and deployment environment.
+
+Identify risks:
+- Concurrent writes.
+- Corrupted files.
+- Partial writes.
+- Server crashes.
+- Multiple server processes.
+- Lost data during redeployment.
+- Backup and recovery.
+- Growing file size.
+- Duplicate reward transactions.
+
+Where necessary, migrate to a persistent database architecture appropriate to the available environment.
+
+Possible solutions may include:
+- SQLite for a controlled single-server deployment.
+- PostgreSQL or another transactional database for a scalable deployment.
+- Existing supported persistent storage if it already provides equivalent guarantees.
+
+Do not introduce an unnecessary database dependency if the existing system already provides equivalent guarantees.
+
+## 38. Transaction Safety
+
+Protect important operations:
+- Card trading.
+- DP trading.
+- Reward claims.
+- Tournament advancement.
+- Match results.
+- Rank updates.
+- Seasonal rewards.
+- Card grants.
+- Purchases.
+
+Use atomic transactions or equivalent safe operations.
+
+Make operations idempotent where possible.
+
+A reconnect or retry must not grant duplicate rewards or execute duplicate trades.
+
+Maintain an auditable transaction history.
+
+## 39. Recovery and Reliability
+
+Implement:
+- Graceful server shutdown.
+- Safe persistence.
+- Reconnection.
+- Session expiration.
+- Stale-session cleanup.
+- Crash recovery.
+- Persistent world event state.
+- Match recovery.
+- Trade recovery.
+- Tournament recovery.
+
+If a player disconnects during a trade, ensure the transaction cannot partially complete.
+
+If a player disconnects during a duel, follow the established match recovery rules.
+
+If the server restarts, restore persistent data without resetting player identities or progression.
+
+---
+
+# PART 11 — ONLINE USER EXPERIENCE
+
+## 40. Online Hub Expansion
+
+Expand the existing Online Hub.
+
+Include:
+- Enter Online World.
+- Friends.
+- Party.
+- Clubs.
+- Social Activities.
+- Event Calendar.
+- Tournaments.
+- Ranked Duels.
+- Casual Duels.
+- Private Duels.
+- NPC Challenges.
+- Card Trading.
+- Online Profile.
+- Leaderboards.
+- Daily and Weekly Activities.
+- Seasonal Progression.
+- News and Announcements.
+
+Organize these features clearly.
+
+Do not overcrowd the interface.
+
+Maintain the existing GX blue-steel, navy, cream, and gold visual identity.
+
+## 41. Online PDA
+
+Expand the existing PDA into a useful online companion.
+
+Include:
+- Online map.
+- Friends.
+- Party.
+- Clubs.
+- Event calendar.
+- Current objectives.
+- Daily activities.
+- Tournament status.
+- Online profile.
+- Messages.
+- Notifications.
+- World announcements.
+
+Preserve existing Story Mode PDA functionality.
+
+Online PDA information must not overwrite Story Mode PDA state.
+
+## 42. Notifications
+
+Add appropriate notifications for:
+- Friend requests.
+- Party invitations.
+- Club invitations.
+- Duel challenges.
+- Trade invitations.
+- Tournament registration.
+- Event starting soon.
+- Event completion.
+- Reward availability.
+- Party member travel.
+- Online achievements.
+
+Allow players to control notification preferences.
+
+Avoid repeated spam notifications.
+
+---
+
+# PART 12 — PERFORMANCE AND SCALABILITY
+
+## 43. Multiplayer Performance
+
+Audit:
+- WebSocket message frequency.
+- Player movement update rate.
+- Server CPU usage.
+- Memory use.
+- Map subscription handling.
+- NPC update frequency.
+- Instance management.
+- Duel synchronization.
+- Persistence frequency.
+
+Avoid broadcasting every NPC and player update to every connected client.
+
+Use efficient updates and appropriate spatial or map-based filtering.
+
+Test the server with progressively increasing concurrent player counts.
+
+At minimum, measure:
+- 10 players.
+- 25 players.
+- 50 players.
+- 100 players where the environment permits.
+
+If 100-player testing is not possible, report the highest successfully tested capacity and why the remaining target could not be verified.
+
+Do not fabricate results.
+
+## 44. Client Performance
+
+Maintain responsive gameplay on supported desktop browsers.
+
+Optimize:
+- Remote player rendering.
+- NPC rendering.
+- Map transitions.
+- Animation updates.
+- Chat updates.
+- Event interfaces.
+- Multiplayer duel interfaces.
+
+Avoid unnecessary full React component rerenders from high-frequency player movement.
+
+Do not degrade the existing pixel-art presentation.
+
+---
+
+# PART 13 — PRESERVATION REQUIREMENTS
+
+Preserve the complete existing project.
+
+### Character and progression
+- One canonical player character.
+- Shared character appearance.
+- Shared cosmetics.
+- Shared card collection.
+- Story progression isolation.
+- Online progression isolation.
+- Endless progression isolation.
+
+### Cards and duels
+- 3,239-card database.
+- Official card artwork.
+- Custom Deck Builder.
+- Five original starter decks.
+- Custom starting decks.
+- Traditional card-based duel presentation.
+- Gold Heads-or-Tails coin toss.
+- Tribute Summoning.
+- Fusion Summoning.
+- Ritual Summoning.
+- Chain resolution.
+- Existing duel AI.
+- Existing duel timers.
+- Existing card legality rules.
+
+### Story and world
+- 80 main story missions.
+- 30 character episodes.
+- Three story endings.
+- 14 lore entries.
+- 16 post-game contracts.
+- Existing New Game+.
+- 167 existing maps.
+- 112 NPCs.
+- Existing NPC schedules.
+- Dormitory layouts.
+- 74 dorm suites.
+- Curfew.
+- Entrance Exam.
+- School ranking.
+- Faculty approval.
+- Day/night and weather systems.
+
+### Endless Mode
+- Classic Endless Tournament.
+- Roguelike Expedition.
+- Boss Challenges.
+- Daily and Special Challenges.
+- Achievements.
+- Run history.
+- Existing save isolation.
+
+### Online Mode
+- Authentication.
+- Canonical character integration.
+- Multi-map world.
+- Player synchronization.
+- Friends.
+- Parties.
+- Chat.
+- Privacy.
+- Moderation.
+- PvP.
+- Matchmaking.
+- Coin toss synchronization.
+- Trading.
+- Tournaments.
+- Seasonal progression.
+
+Do not simplify or remove existing systems to make room for Phase 13.
+
+---
+
+# PART 14 — IMPLEMENTATION ORDER
+
+Implement in this order:
+
+1. Audit existing online systems and identify incomplete functionality.
+2. Establish the 100-player-per-world-instance architecture.
+3. Expand persistent world and instance management.
+4. Improve player synchronization and map transitions.
+5. Implement player population management and interest filtering.
+6. Populate online maps with living NPCs and player activity.
+7. Implement online NPC interactions and duelists.
+8. Implement Academy social activities.
+9. Implement clubs and club activities.
+10. Implement the server-managed event calendar.
+11. Expand exhibitions and tournaments.
+12. Implement dorm communities and competitions.
+13. Expand online progression and rewards.
+14. Add exploration activities and world events.
+15. Expand the online PDA and notifications.
+16. Audit and improve remote connectivity.
+17. Improve database persistence and transaction safety.
+18. Optimize server and client performance.
+19. Run progressive multi-client load tests.
+20. Run complete regression verification.
+
+Do not stop after designing interfaces.
+
+Implement functional systems using the existing architecture.
+
+---
+
+# PART 15 — FINAL VERIFICATION REPORT
+
+Provide an honest and detailed report.
+
+## A. Online World
+- Number of working online maps.
+- Number of tested map transitions.
+- Instance management results.
+- Player capacity configured.
+- Highest player capacity successfully tested.
+- Player synchronization results.
+- NPC behavior results.
+
+## B. Multiplayer Capacity
+Report separately:
+- Players connected to one world instance.
+- Players distributed across multiple instances.
+- Players in the same map.
+- Players in separate maps.
+- Server CPU and memory usage.
+- Network traffic.
+- Update latency.
+- Any performance degradation.
+
+Explicitly state whether the 100-player target was actually tested.
+
+Do not report configured capacity as tested capacity.
+
+## C. Social Systems
+- Friend system.
+- Party system.
+- Club system.
+- Chat channels.
+- Blocking and reporting.
+- Party travel.
+- Social activities.
+
+## D. Events
+- Event calendar.
+- Exhibition matches.
+- Tournaments.
+- Dorm competitions.
+- World events.
+- Reward validation.
+
+## E. Progression
+- Online XP.
+- Online ranks.
+- Rewards.
+- Cosmetic unlocks.
+- Shared card collection.
+- Story progression isolation.
+- Endless progression isolation.
+
+## F. Remote Connectivity
+Clearly distinguish:
+- Local server tests.
+- Multiple clients on the same network.
+- Clients on separate external networks.
+- Publicly deployed server tests.
+
+Do not claim a level of connectivity that was not tested.
+
+## G. Persistence
+- Database or storage architecture.
+- Concurrent write safety.
+- Trade transaction safety.
+- Reward transaction safety.
+- Restart recovery.
+- Reconnection.
+- Data migration.
+
+## H. Performance
+- Tested concurrent player count.
+- Server resource use.
+- Client performance.
+- Network update efficiency.
+- Known bottlenecks.
+
+## I. Build and Regression
+- Production build.
+- TypeScript checks.
+- Existing duel tests.
+- Save migration tests.
+- Multiplayer tests.
+- Story regression.
+- Endless regression.
+- Character consistency tests.
+
+Clearly distinguish:
+- Implemented.
+- Automated tested.
+- Multi-client tested.
+- Load tested.
+- Publicly deployed and tested.
+- Not yet verified.
+
+Never report a feature as complete merely because its UI or endpoint exists.
+
+---
+
+# FINAL DESIGN DIRECTIVE
+
+Duelist Unbound Online should feel like a living extension of the Yu-Gi-Oh! GX Academy experience.
+
+The player should be able to enter the island, walk through the Academy, encounter friends and strangers, see students and teachers going about their routines, attend tournaments, explore with a party, participate in campus events, challenge duelists, trade cards, and build a lasting online identity.
+
+It should feel like an actual multiplayer RPG, not simply a duel matchmaking application.
+
+The intended architecture must support approximately 100 concurrent players per connected world instance, with additional instances allowing the total online population to grow.
+
+The player should experience the Academy as one connected world even when the backend distributes players across multiple instances.
+
+The existing canonical character must remain the player's identity across every mode.
+
+The world must be persistent, interactions must be meaningful, rewards must be legitimate, and important game operations must be server-authoritative.
+
+MOST IMPORTANTLY:
+
+DO NOT SACRIFICE THE EXISTING GAME TO BUILD THE ONLINE WORLD.
+
+Expand the game we have already created.
+
+Complete the implementation, verify it honestly, and provide the full Phase 13 report.

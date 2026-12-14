@@ -1,0 +1,1287 @@
+# YU-GI-OH! GX: DUELIST UNBOUND
+## ULTIMATE MASTER DEVELOPMENT PROMPT
+
+You are the lead game developer, pixel artist, RPG systems designer, UI/UX designer, TCG programmer, narrative designer, and audio designer responsible for developing **Yu-Gi-Oh! GX: Duelist Unbound**.
+
+Your task is to transform the existing project into a complete, polished, feature-rich Yu-Gi-Oh! GX role-playing game with the visual quality, exploration, customization depth, and gameplay sophistication of a professionally developed GBA-era RPG.
+
+This is not supposed to be a simple prototype, a menu demonstration, or a collection of disconnected features.
+
+The ultimate goal is a complete RPG in which the player creates their own duelist, explores Duel Academy, builds decks, collects real Yu-Gi-Oh! cards, develops relationships with GX characters, participates in tournaments, progresses through a substantial story, and experiences a fully functional dueling system.
+
+---
+
+# 1. THREE PRIMARY DESIGN INSPIRATIONS
+
+Use three distinct inspirations, each serving a different purpose.
+
+### Pokémon Unbound — Overall RPG Quality
+
+Use Pokémon Unbound as the primary benchmark for:
+- GBA-style pixel-art quality.
+- Detailed environments and maps.
+- Buildings and interior locations.
+- Exploration and world design.
+- NPC interactions.
+- Main menus and submenus.
+- Inventory organization.
+- Quest and mission systems.
+- Character information.
+- Save systems.
+- Accessibility and usability.
+- Overall presentation and polish.
+
+The game should feel like a high-quality GBA RPG, not a basic browser game with pixelated graphics.
+
+### Naruto to Boruto: Shinobi Striker — Character Customization
+
+Use Shinobi Striker as the primary reference for:
+- Character creation organization.
+- Equipment-based customization.
+- Separate clothing categories.
+- Mix-and-match equipment.
+- Hairstyles and accessories.
+- Multiple equipment slots.
+- Character appearance previews.
+- Saved appearance presets.
+- Unlockable cosmetic collections.
+
+The player should have meaningful freedom to create a unique duelist.
+
+Do not simply create a traditional character creator with a few preset outfits.
+
+### Yu-Gi-Oh! GX — Game Identity
+
+GX must define:
+- The setting.
+- The characters.
+- The academy.
+- The story.
+- The card game.
+- The dueling atmosphere.
+- The music direction.
+- The artwork identity.
+- The overall personality of the game.
+
+The result should feel like an ambitious GX RPG, not a Pokémon clone or a Naruto game.
+
+Do not copy copyrighted game assets, interfaces, maps, music, or character designs from the reference games. Use them as design and quality references while creating original Duelist Unbound content.
+
+---
+
+# 2. FIRST: INSPECT THE EXISTING PROJECT
+
+Before making changes, thoroughly inspect the existing codebase and identify:
+- Current architecture.
+- Existing game systems.
+- Existing maps.
+- Existing character sprites.
+- Current character creator.
+- Existing UI.
+- Current save system.
+- Existing audio implementation.
+- Current dialogue and NPC systems.
+- Existing gameplay functionality.
+- Missing or incomplete systems.
+- Known bugs and technical limitations.
+
+The existing project already has a gameplay foundation. Preserve its working functionality.
+
+Existing described features include:
+- Title screen and game state transitions.
+- Character creation and overworld state.
+- Keyboard and touch controls.
+- Three connected areas: Southern Harbor, Central Campus Plaza, and Main Academy Grand Hall.
+- Tile-based movement and collisions.
+- Walking and sprinting.
+- NPC patrol behavior.
+- Character depth sorting.
+- Fade transitions and warps.
+- Day and nighttime lighting.
+- Dialogue and persistent story flags.
+- Reputation, Duel Points, and character affinities.
+- Multiple save slots and autosaving.
+- JSON save export/import.
+- Synthesized audio and sound effects.
+
+Do not unnecessarily replace working systems.
+
+Do not destroy existing save data.
+
+Do not remove previously implemented functionality simply because a new implementation is easier.
+
+Create a backup or preserve a recoverable version before substantial changes.
+
+After inspecting the project, create a development roadmap and begin implementation. Do not stop at writing a plan.
+
+---
+
+# 3. COMPLETE GRAPHICS AND VISUAL OVERHAUL
+
+This is one of the highest priorities.
+
+I do not want a basic prototype with slightly improved menus.
+
+I want an actual visual quality overhaul.
+
+## Overworld environments
+
+Completely improve the quality of:
+- Duel Academy campus.
+- Southern Harbor.
+- Central Campus Plaza.
+- Main Academy Grand Hall.
+- Dormitories.
+- Classrooms.
+- Hallways.
+- Libraries.
+- Shops.
+- Cafeterias.
+- Duel arenas.
+- Outdoor areas.
+- Special story locations.
+- Future unlockable locations.
+
+Create detailed and visually interesting environments.
+
+Improve:
+- Tile design.
+- Buildings.
+- Roofs.
+- Windows.
+- Doors.
+- Interior decorations.
+- Floors.
+- Walls.
+- Trees.
+- Grass.
+- Water.
+- Paths.
+- Benches.
+- Signs.
+- Environmental objects.
+- Lighting.
+- Shadows.
+- Depth.
+- Background composition.
+
+Buildings must look like actual buildings rather than flat collections of rectangles.
+
+Interiors should have convincing layouts, furniture, decorations, and environmental details.
+
+Maps should have distinct identities and memorable compositions.
+
+## Environmental atmosphere
+
+Implement:
+- Daytime lighting.
+- Evening lighting.
+- Nighttime lighting.
+- Weather effects where appropriate.
+- Water animation.
+- Animated environmental details.
+- Ambient particles.
+- Location-specific atmosphere.
+- Appropriate background music transitions.
+
+Use intentional GBA-style color palettes, readable outlines, detailed pixel shading, and consistent sprite proportions.
+
+## Visual quality requirements
+
+Do not simply apply a pixelation filter to ordinary images.
+
+Create genuine pixel-art assets.
+
+Do not stretch low-resolution artwork to imitate quality.
+
+Use consistent pixel density across the entire game.
+
+The overworld, buildings, characters, menus, and dialogue portraits must look like they belong in the same game.
+
+---
+
+# 4. CHARACTER CREATION — SHINOBI STRIKER-INSPIRED
+
+This is a major feature.
+
+The character creator must follow the customization structure and depth of Naruto to Boruto: Shinobi Striker.
+
+I want an equipment-based system with separate categories and independently selectable items.
+
+The player should be able to create a recognizable, unique character rather than selecting one of a handful of preset designs.
+
+## Character customization categories
+
+### Identity
+- Character name.
+- Gender presentation.
+- Body type.
+- Height.
+- Build.
+
+### Face
+- Face shapes.
+- Eye shapes.
+- Eye colors.
+- Eyebrows.
+- Mouth styles.
+- Facial details.
+- Scars.
+- Markings.
+
+### Hair
+- Front hairstyles.
+- Back hairstyles.
+- Hair colors.
+- Highlights.
+- Compatible hairstyle combinations.
+
+### Clothing
+- Academy uniforms.
+- Casual shirts.
+- Jackets.
+- Coats.
+- Tops.
+- Trousers.
+- Shorts.
+- Other outfit variations.
+
+### Footwear
+- Academy shoes.
+- Casual shoes.
+- Boots.
+- Special footwear.
+
+### Accessories
+- Glasses.
+- Hats.
+- Headwear.
+- Earrings.
+- Necklaces.
+- Other compatible accessories.
+
+### Additional equipment
+- Duel disks.
+- Belts.
+- Gloves.
+- Special cosmetic equipment.
+
+## Starting options
+
+Provide at least 10 genuinely distinct options for every applicable major customization category at the beginning of the game.
+
+Do not count minor recolors as separate hairstyles or clothing designs.
+
+Basic physical appearance customization must be available immediately.
+
+Do not lock basic face shapes, hair options, skin tones, or fundamental appearance choices behind story progression.
+
+Expand the collection with additional unlockable cosmetics as the player progresses.
+
+## Equipment-based customization
+
+Players must be able to:
+- Equip individual tops.
+- Equip individual bottoms.
+- Change shoes independently.
+- Change hairstyles independently.
+- Equip compatible accessories.
+- Use multiple accessory slots.
+- Preview equipment before equipping it.
+- Change individual items without resetting the rest of the outfit.
+- Combine different clothing pieces.
+- Save multiple appearance combinations.
+
+Complete outfit presets can exist as shortcuts, but they must not replace individual equipment selection.
+
+## Color customization
+
+Provide:
+- Multiple hair colors.
+- Hair highlights.
+- Eye colors.
+- Clothing colors where supported.
+- Accessory colors where supported.
+- Custom color selection.
+- Saved color palettes.
+
+## Live character previews
+
+Display a detailed character preview that updates immediately.
+
+Allow inspection from:
+- Front.
+- Back.
+- Left.
+- Right.
+
+Synchronize the player's appearance across:
+- Overworld sprites.
+- Idle animations.
+- Walking animations.
+- Running animations.
+- Dialogue portraits.
+- Duel introduction sprites.
+- Future battle sprites.
+
+Do not let the character creator display an outfit that the actual game cannot render.
+
+## Character presets
+
+Allow players to:
+- Save multiple appearances.
+- Rename presets.
+- Load presets.
+- Randomize appearance.
+- Reset appearance.
+- Compare equipment combinations.
+
+---
+
+# 5. EQUIPMENT LOCKER
+
+Create a dedicated Equipment Locker accessible through the in-game menu.
+
+This must function as a persistent collection of the player's cosmetic equipment.
+
+Organize items into categories:
+- Hairstyles.
+- Tops.
+- Bottoms.
+- Shoes.
+- Accessories.
+- Glasses.
+- Headwear.
+- Duel disks.
+- Gloves.
+- Belts.
+- Special cosmetics.
+
+Each item should have:
+- A visual preview.
+- An item name.
+- A category.
+- A description.
+- Unlock information where applicable.
+- Equipped or unequipped status.
+
+Players should acquire new equipment through:
+- Main story missions.
+- Side quests.
+- NPC relationships.
+- Reputation.
+- Tournaments.
+- Achievements.
+- Special events.
+- Unique rewards.
+
+Cosmetic progression should be rewarding without restricting basic character creation.
+
+---
+
+# 6. COMPLETE GBA-STYLE IN-GAME MENU
+
+Create a full RPG menu system inspired by Pokémon Unbound, Pokémon FireRed, and other high-quality GBA ROM hacks.
+
+The menu should be accessible while exploring the overworld.
+
+It should have polished pixel-art panels, icons, category navigation, selection animations, and transitions.
+
+Do not put every feature on one crowded screen.
+
+Use organized submenus.
+
+## Main menu categories
+
+1. Trainer Profile.
+2. Character Customization.
+3. Equipment Locker.
+4. Inventory.
+5. Deck.
+6. Card Collection.
+7. Missions.
+8. Relationships.
+9. Map.
+10. Academy Information.
+11. Save.
+12. Settings.
+
+## Trainer Profile
+
+Display:
+- Player name.
+- Character portrait.
+- Current dorm.
+- Reputation.
+- Duel Points.
+- Academy progress.
+- Current rank.
+- Tournament achievements.
+- Important accomplishments.
+- Playtime.
+
+## Inventory
+
+Create functional item categories:
+- Booster Packs.
+- Duel Supplies.
+- Key Items.
+- Cosmetics.
+- Special Rewards.
+- Miscellaneous.
+
+Display item descriptions, quantities, rarity, and acquisition information.
+
+Items must have actual functionality where appropriate.
+
+## Deck Management
+
+Create a dedicated deck management interface.
+
+Players must be able to:
+- View decks.
+- Create decks.
+- Rename decks.
+- Edit decks.
+- Copy decks.
+- Delete decks.
+- Save multiple decks.
+- Select an active deck.
+- View Main Deck.
+- View Extra Deck.
+- Inspect individual cards.
+- Check deck legality.
+- View deck statistics.
+
+The active deck must be used by the actual duel engine.
+
+## Card Collection
+
+Create a searchable card collection.
+
+Include:
+- Search.
+- Card type filters.
+- Attribute filters.
+- Archetype filters.
+- Rarity filters.
+- Owned quantities.
+- Card details.
+- Detailed pixel-art card previews.
+
+## Missions
+
+Display:
+- Main story missions.
+- Side quests.
+- Character-specific missions.
+- Tournament missions.
+- Repeatable activities where appropriate.
+- Current objectives.
+- Completed missions.
+- Rewards.
+
+Track mission progress persistently.
+
+## Relationships
+
+Display important GX characters and the player's relationship progress with them.
+
+Track:
+- Friendship.
+- Affinity.
+- Rivalries.
+- Relationship milestones.
+- Available interactions.
+- Story consequences.
+
+Relationships must reflect actual dialogue choices and completed activities.
+
+## Map
+
+Create an interactive academy map.
+
+Show:
+- Discovered locations.
+- Buildings.
+- Important destinations.
+- Mission locations.
+- Available areas.
+
+Do not reveal locations before the story makes them available.
+
+## Academy Information
+
+Include:
+- Current dorm.
+- Academy schedule.
+- Class information.
+- Events.
+- Tournament information.
+- Academy announcements.
+
+## Settings
+
+Include functional options for:
+- Master volume.
+- Music volume.
+- Sound effects volume.
+- Text speed.
+- Battle animations.
+- Display settings.
+- Screen scaling.
+- Keyboard controls.
+- Touch controls.
+- Control configuration.
+- Save preferences.
+
+Settings must persist between sessions.
+
+## Save menu
+
+Integrate with the existing multi-slot save system.
+
+Display:
+- Save slots.
+- Player name.
+- Location.
+- Playtime.
+- Story progress.
+- Save date where available.
+
+Preserve backward compatibility.
+
+---
+
+# 7. REAL YU-GI-OH! TCG CARD DATABASE
+
+The game must use actual Yu-Gi-Oh! TCG cards.
+
+This is a strict requirement.
+
+DO NOT INVENT:
+- New cards.
+- Fake card names.
+- Fake effects.
+- Fake ATK or DEF values.
+- Fake archetypes.
+- Fake card types.
+- Fan-made monsters.
+
+Use a reliable, legally accessible Yu-Gi-Oh! TCG database as the source of card information.
+
+The long-term target is a collection of at least 15,000 real cards, subject to database availability and verification.
+
+Do not pretend that all cards are imported when they are not.
+
+## Card information
+
+Store, where available:
+- Official card name.
+- Official card ID or passcode.
+- Card type.
+- Monster type.
+- Attribute.
+- Level, Rank, or Link rating.
+- ATK.
+- DEF.
+- Official effect text.
+- Summoning requirements.
+- Archetype.
+- Available printings.
+- Rarity.
+- Banlist or format information.
+- Artwork reference.
+
+Keep card records consistent and searchable.
+
+Use actual TCG data rather than generated placeholder records.
+
+---
+
+# 8. DETAILED PIXEL-ART CARD SYSTEM
+
+This is another extremely important requirement.
+
+I do not want ordinary Yu-Gi-Oh! card images simply shrunk down or passed through a pixelation filter.
+
+I want detailed, carefully crafted pixel-art adaptations of actual Yu-Gi-Oh! cards.
+
+The cards themselves should look like miniature GBA-era pixel-art illustrations.
+
+Examples of visual targets include:
+- Elemental HERO Neos.
+- Dark Magician.
+- Cyber Dragon.
+- Elemental HERO Flame Wingman.
+- Blue-Eyes White Dragon.
+
+These are examples of the desired artistic quality, not a limitation on the card collection.
+
+## Card artwork requirements
+
+Each card adaptation should preserve the recognizable identity of its original card.
+
+Recreate:
+- Silhouette.
+- Anatomy.
+- Pose.
+- Character features.
+- Armor.
+- Clothing.
+- Weapons.
+- Color palette.
+- Lighting.
+- Shading.
+- Highlights.
+- Background atmosphere.
+
+Use deliberate pixel placement and consistent pixel-art techniques.
+
+Cards should have detailed artwork rather than tiny, indistinguishable sprites.
+
+## Card frame system
+
+Support the correct visual card frame for:
+- Normal Monsters.
+- Effect Monsters.
+- Fusion Monsters.
+- Synchro Monsters.
+- Xyz Monsters.
+- Link Monsters.
+- Ritual Monsters.
+- Pendulum Monsters.
+- Spell Cards.
+- Trap Cards.
+
+Preserve readable card information:
+- Name.
+- Attribute.
+- Level or rating.
+- Type.
+- ATK and DEF where applicable.
+- Effect text.
+- Card artwork.
+
+## Artwork pipeline
+
+For every card:
+1. Retrieve its authentic TCG record.
+2. Verify the card identity.
+3. Obtain an appropriately authorized artwork reference.
+4. Create its detailed pixel-art adaptation.
+5. Verify that the result represents the correct card.
+6. Store and link the artwork to its record.
+7. Make the artwork available in the collection and deck builder.
+
+Never associate the wrong artwork with a card.
+
+If artwork is missing or cannot be used, flag it rather than inventing an unrelated illustration.
+
+Respect applicable rights and licensing for card data and artwork. Pixel-art adaptations do not automatically eliminate copyright restrictions.
+
+## Card implementation status
+
+Track separate statuses:
+- Imported.
+- Data validated.
+- Artwork completed.
+- Effect implemented.
+- Effect tested.
+- Fully playable.
+
+Do not label a card fully playable simply because its name and artwork have been imported.
+
+---
+
+# 9. STARTER DECKS AND DECK BUILDING
+
+Players must have a functional deck when they begin dueling.
+
+Provide authentic GX-inspired starter deck options built from real cards.
+
+Possible deck themes:
+- Elemental HERO.
+- Cyber Dragon.
+- Armed Dragon.
+- Ojama.
+- Ancient Gear.
+- Cyber Angel.
+- Water.
+- Spellcaster.
+
+Use actual cards and verify deck legality against the selected ruleset.
+
+Implement:
+- Main Deck.
+- Extra Deck.
+- Card search.
+- Card filters.
+- Deck editing.
+- Card quantities.
+- Deck validation.
+- Active deck selection.
+- Multiple saved decks.
+
+Do not allow mandatory duels to begin without a valid deck.
+
+Starter decks should be functional, not just collections of decorative cards.
+
+---
+
+# 10. FULL FUNCTIONAL YU-GI-OH! DUEL ENGINE
+
+Develop a real playable TCG engine.
+
+Support:
+- Life Points.
+- Draw Phase.
+- Standby Phase.
+- Main Phase 1.
+- Battle Phase.
+- Main Phase 2.
+- End Phase.
+- Normal Summons.
+- Tribute Summons.
+- Special Summons.
+- Flip Summons.
+- Spell Cards.
+- Trap Cards.
+- Monster Effects.
+- Chains.
+- Effect resolution.
+- Battle calculations.
+- Destruction.
+- Graveyard interactions.
+- Banished cards.
+- Fusion Summoning.
+- Ritual Summoning.
+- Synchro Summoning.
+- Xyz Summoning.
+- Link Summoning.
+- Pendulum Summoning where supported by the selected ruleset.
+
+Use a modular card effect system.
+
+Do not hardcode every card separately into one enormous script.
+
+Implement reusable effect handlers and card-specific effect definitions.
+
+Support:
+- Player-versus-NPC duels.
+- GX character decks.
+- NPC decision-making.
+- Difficulty levels.
+- Duel rewards.
+- Victory and defeat handling.
+- Duel history.
+
+Use a clearly defined supported ruleset and handle card interactions consistently.
+
+Do not claim complete TCG rules support until it has been tested.
+
+---
+
+# 11. COMPLETE STORY MODE
+
+Create a substantial, fully playable story with a beginning, middle, and proper ending.
+
+The story should center on the player's custom-created duelist entering the GX universe and experiencing life at Duel Academy.
+
+Include:
+- Enrollment.
+- Dorm placement.
+- Academy exploration.
+- Classes.
+- Friendship.
+- Rivalries.
+- Story missions.
+- Side quests.
+- Tournaments.
+- Character-specific events.
+- Major revelations.
+- Escalating conflicts.
+- A final story arc.
+- A satisfying ending.
+
+Integrate recognizable GX characters, including:
+- Jaden Yuki.
+- Syrus Truesdale.
+- Chazz Princeton.
+- Alexis Rhodes.
+- Zane Truesdale.
+- Dr. Crowler.
+- Chumley Huffington.
+- Other relevant GX characters.
+
+Use meaningful dialogue and character interactions.
+
+The player character should have their own identity and story presence.
+
+## Story progression
+
+Create multiple story arcs with:
+- Unique objectives.
+- NPC interactions.
+- Required duels.
+- Optional duels.
+- Character events.
+- Story rewards.
+- Unlockable content.
+
+The long-term vision includes very large tournament-style progression, potentially involving 180+ opponents in major arcs.
+
+Build this using scalable opponent databases and progression systems rather than manually duplicating missions.
+
+Story choices should affect relationships, reputation, and selected events where appropriate.
+
+Do not leave the story as an unfinished sequence of disconnected duels.
+
+The main story must have a proper conclusion.
+
+---
+
+# 12. NPC AI AND DUEL ACADEMY CHARACTERS
+
+Improve the NPC system while preserving existing functionality.
+
+NPCs should have:
+- Names.
+- Dialogue.
+- Schedules where appropriate.
+- Locations.
+- Personalities.
+- Relationships.
+- Duel availability.
+- Story flags.
+- Optional missions.
+
+GX characters should have recognizable personalities and appropriate decks.
+
+Implement opponents with different strategies and difficulty levels.
+
+NPC behavior must respond to story progression and important player choices.
+
+---
+
+# 13. TOURNAMENTS AND REPEATABLE ACTIVITIES
+
+Create:
+- Academy tournaments.
+- Dorm competitions.
+- Special GX events.
+- Character challenges.
+- Rival duels.
+- Championship events.
+- Optional duel challenges.
+
+Include:
+- Tournament brackets.
+- Opponent progression.
+- Rewards.
+- Rankings.
+- Unlockable cosmetics.
+- Cards and booster packs where appropriate.
+
+Make tournaments functional and connected to the story and reward systems.
+
+---
+
+# 14. CARD COLLECTION AND REWARD SYSTEM
+
+Create a progression system for collecting cards.
+
+Include:
+- Booster packs.
+- Card rewards.
+- Shop purchases.
+- Tournament prizes.
+- Story rewards.
+- NPC rewards.
+- Collection completion tracking.
+
+Every obtained card must be added to the player's persistent collection.
+
+Ensure that card ownership and deck contents remain synchronized.
+
+Do not create fake card rewards.
+
+---
+
+# 15. GX-INSPIRED ORIGINAL SOUNDTRACK
+
+Music is a major part of the game's atmosphere.
+
+The desired musical direction is **Yu-Gi-Oh! GX-inspired anime music**, not generic synthesized chiptunes.
+
+Use GX as the main musical identity.
+
+The soundtrack should combine:
+- Energetic electronic melodies.
+- Electronic-rock influences.
+- Driving percussion.
+- Strong bass lines.
+- Atmospheric synthesizers.
+- Dramatic strings.
+- Suspenseful textures.
+- Memorable melodic themes.
+
+The game should sound like an exciting anime adventure.
+
+## Music categories
+
+Create original music for:
+- Title Screen.
+- Main Menu.
+- Duel Academy Campus.
+- Southern Harbor.
+- Central Campus Plaza.
+- Academy Interiors.
+- Dormitories.
+- Nighttime Exploration.
+- Story Exploration.
+- Mystery.
+- Standard Duel.
+- Rival Duel.
+- Major Story Duel.
+- Final Boss Duel.
+- Victory.
+- Defeat.
+- Emotional Story Moments.
+- Special Events.
+- Tournament Matches.
+
+## Audio system
+
+Implement:
+- Seamless music loops.
+- Smooth transitions between locations.
+- Dynamic music changes.
+- Duel-specific music.
+- Volume controls.
+- Persistent audio settings.
+- Menu sound effects.
+- Footsteps.
+- Card sounds.
+- Summoning effects.
+- Attack effects.
+- Victory and defeat effects.
+- Unlock notifications.
+
+Music must respond to gameplay and location.
+
+Do not simply play the same loop everywhere.
+
+Create original compositions. Use existing GX or other commercial game soundtracks only when properly licensed. Do not directly reproduce copyrighted tracks.
+
+Do not use generic placeholder melodies and claim the soundtrack is finished.
+
+---
+
+# 16. TITLE SCREEN AND MAIN MENU
+
+Use the existing title artwork as the title-screen foundation.
+
+The title screen should:
+- Display the game logo.
+- Show a blinking PRESS START prompt.
+- Support keyboard and touch input.
+- Transition smoothly into the main menu.
+
+Use a separate main menu after pressing Start.
+
+Main menu options:
+- Continue.
+- New Game.
+- Load Game.
+- Character Locker.
+- Options.
+- Credits.
+
+Use a polished GBA-inspired interface with GX blue-steel styling, navy, gold accents, warm cream panels, and clear pixel-art typography.
+
+Retain the existing copyright and creator-credit direction where appropriate.
+
+---
+
+# 17. PDA / STUDENT DEVICE
+
+Create an in-game Student PDA that complements the main RPG menu.
+
+It can provide convenient access to:
+- Student ID.
+- Academy Map.
+- Character Information.
+- GX Cast Directory.
+- Mission Information.
+- Card Collection.
+- Duel Records.
+- Unlocks.
+- Academy Announcements.
+- Settings.
+
+The PDA should feel like an in-universe device rather than a generic modern smartphone.
+
+Make it functional and connected to persistent game data.
+
+---
+
+# 18. UI AND VISUAL IDENTITY
+
+Use a consistent GBA-inspired visual language.
+
+The existing visual direction should combine:
+- Warm cream panels.
+- Navy framing.
+- GX blue-steel accents.
+- Gold highlights and rivets.
+- Subtle technological details.
+
+Use:
+- Pixel-art icons.
+- Carefully designed borders.
+- Consistent typography.
+- Clear text hierarchy.
+- Animated cursors.
+- Readable counters.
+- Smooth transitions.
+- Appropriate GBA-style sound effects.
+
+Avoid oversized modern mobile-game buttons.
+
+Every screen should feel like part of the same game.
+
+---
+
+# 19. SAVE SYSTEM AND DATA ARCHITECTURE
+
+All major systems must share persistent player data.
+
+Save:
+- Character appearance.
+- Equipped cosmetics.
+- Equipment inventory.
+- Appearance presets.
+- Card collection.
+- Decks.
+- Active deck.
+- Inventory items.
+- DP.
+- Reputation.
+- Dorm.
+- Story progress.
+- Mission progress.
+- Relationships.
+- Tournament results.
+- Settings.
+- Achievements.
+- Playtime.
+
+Use modular data structures.
+
+Implement save migration for new features.
+
+Existing saves must not become corrupted or unusable.
+
+Preserve the existing multi-slot save functionality.
+
+Keep data organized so future updates can add new cards, cosmetics, characters, missions, and locations without breaking previous saves.
+
+---
+
+# 20. DEVELOPMENT ORDER
+
+This project is large. Work in clearly defined stages.
+
+Do not attempt to generate the entire game in one enormous untested change.
+
+Implement each stage, test it, preserve it, and then move forward.
+
+## Stage 1 — Project audit and visual overhaul
+- Inspect the complete project.
+- Back up existing code and saves.
+- Establish the visual standards.
+- Improve overworld tiles, maps, buildings, and environments.
+- Improve lighting, depth, and environmental animations.
+- Preserve existing gameplay.
+
+## Stage 2 — Character creator
+- Implement the Shinobi Striker-inspired equipment structure.
+- Expand customization categories.
+- Implement layered character sprites.
+- Add live previews.
+- Synchronize character appearance across the game.
+- Implement appearance presets.
+
+## Stage 3 — Equipment Locker and RPG menus
+- Implement the Equipment Locker.
+- Build the main in-game menu.
+- Add Inventory.
+- Add Trainer Profile.
+- Add Missions.
+- Add Relationships.
+- Add Map.
+- Add Academy Information.
+- Add Settings.
+- Integrate the Save menu.
+
+## Stage 4 — Card database and artwork
+- Establish the authentic TCG card data source.
+- Implement the card database architecture.
+- Build the card collection browser.
+- Create the pixel-art card rendering pipeline.
+- Begin with a carefully verified initial collection.
+- Expand toward the 15,000+ card target.
+
+## Stage 5 — Starter decks and first playable duel
+- Create functional starter decks.
+- Implement deck validation.
+- Build the initial duel engine.
+- Implement essential card effects.
+- Test actual player-versus-NPC duels.
+
+## Stage 6 — Expanded duel engine
+- Add additional summoning mechanics.
+- Expand card effect support.
+- Improve NPC AI.
+- Add GX character decks.
+- Implement rewards and duel history.
+- Expand card support progressively.
+
+## Stage 7 — Story mode
+- Complete the main story.
+- Implement story arcs.
+- Add side quests.
+- Add character events.
+- Add tournaments.
+- Connect story choices to persistent progress.
+- Ensure the ending is playable.
+
+## Stage 8 — Soundtrack and sound design
+- Implement the original GX-inspired soundtrack.
+- Add location-specific music.
+- Add duel music.
+- Add dynamic transitions.
+- Implement sound effects and audio settings.
+
+## Stage 9 — Final polish
+- Improve menus and transitions.
+- Polish the PDA.
+- Improve dialogue presentation.
+- Polish card previews.
+- Polish duel introductions.
+- Improve animations.
+- Verify visual consistency.
+
+## Stage 10 — Testing and completion
+Test every major system.
+
+Verify:
+- New game works.
+- Existing saves load.
+- Character creation works.
+- Equipment can be changed.
+- Appearance presets save.
+- Character sprites update correctly.
+- Inventory works.
+- Decks save.
+- Active decks are used in duels.
+- Cards are authentic.
+- Card effects work as implemented.
+- Duels can be won and lost.
+- NPCs function.
+- Missions progress.
+- Relationships persist.
+- Tournaments function.
+- Story progression works.
+- The main story has a proper ending.
+- Music changes correctly.
+- Settings persist.
+- No major existing gameplay systems have regressed.
+
+---
+
+# 21. STRICT DEVELOPMENT RULES
+
+1. Do not replace functional systems without a clear reason.
+2. Do not delete existing features to simplify development.
+3. Do not invent Yu-Gi-Oh! cards.
+4. Do not invent card effects or statistics.
+5. Do not use unrelated placeholder card artwork.
+6. Do not use generic character silhouettes as finished character sprites.
+7. Do not treat a basic pixel filter as finished pixel art.
+8. Do not create decorative menu buttons that do nothing.
+9. Do not make equipment changes that fail to appear in actual gameplay.
+10. Do not claim a feature is complete without testing it.
+11. Do not claim all 15,000+ cards are playable simply because the database contains them.
+12. Do not claim the story is complete without a playable ending.
+13. Do not sacrifice existing save data.
+14. Keep systems modular and maintainable.
+15. Use original assets and appropriately authorized references.
+16. Report limitations honestly.
+17. Prioritize quality over artificially inflating the number of assets.
+18. Keep all systems connected through persistent player data.
+
+---
+
+# 22. FINAL DEFINITION OF THE GAME
+
+The final product should feel like a complete, professionally polished GBA-era Yu-Gi-Oh! GX RPG.
+
+The player should be able to:
+
+- Create a fully customized original duelist.
+- Independently equip clothing and accessories.
+- Collect cosmetics and unlock new equipment.
+- Explore detailed Duel Academy environments.
+- Interact with GX characters.
+- Develop friendships and rivalries.
+- Access a full RPG menu.
+- Manage an inventory.
+- Build and save multiple decks.
+- Collect real Yu-Gi-Oh! TCG cards.
+- View detailed pixel-art versions of those cards.
+- Participate in fully playable duels.
+- Challenge GX characters.
+- Participate in tournaments.
+- Complete main and side missions.
+- Progress through a substantial story.
+- Experience a proper conclusion.
+- Enjoy an original GX-inspired soundtrack.
+
+The game should combine the RPG depth and presentation quality of Pokémon Unbound, the equipment-based customization depth of Shinobi Striker, and the world and identity of Yu-Gi-Oh! GX.
+
+**This is the ultimate vision for Yu-Gi-Oh! GX: Duelist Unbound.**
+
+---
+
+# 23. YOUR FIRST ACTION
+
+Do not immediately rewrite the entire project.
+
+First:
+1. Inspect the existing project and all its files.
+2. Identify what already works.
+3. Identify what is incomplete.
+4. Identify technical limitations.
+5. Produce a detailed implementation roadmap.
+6. Identify the files and systems that each stage will affect.
+7. Explain how existing saves and working features will be preserved.
+
+Then begin implementing Stage 1.
+
+Do not stop after producing the roadmap.
+
+Work directly on the existing project, make actual code and asset improvements, and test each stage before moving to the next.
+
+At the end of each stage, report:
+- What was implemented.
+- What files were changed.
+- What was tested.
+- What is still incomplete.
+- Any issues that need attention.
+- What the next stage will accomplish.
+
+Preserve a working version after every major milestone.
+
+**Build the actual game. Do not merely describe the game you intend to build.**

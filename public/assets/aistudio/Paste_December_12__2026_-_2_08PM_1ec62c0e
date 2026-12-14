@@ -1,0 +1,1043 @@
+
+# PHASE 8 — COMPLETE DUEL ACADEMY ISLAND & SURROUNDING WORLD RECONSTRUCTION
+## Full Environmental Redesign, Authentic GX Geography, Terrain, Paths, Architecture, NPC Repositioning, Multi-Floor Buildings, Unique Rooms & Interactive Exploration
+
+## PRIMARY DIRECTIVE
+
+Perform a comprehensive reconstruction of the entire playable world of Yu-Gi-Oh! GX: Duelist Unbound.
+
+The previous environmental update did not sufficiently transform the actual world. The existing island still looks substantially the same. Do not repeat that mistake.
+
+This is not a minor decoration update, visual polish pass, or simple map expansion.
+
+The objective is to recreate the entire Duel Academy Island and its surrounding explorable locations as faithfully as possible to the world depicted in the Yu-Gi-Oh! GX anime.
+
+The reconstruction must include EVERYTHING that contributes to the actual appearance, layout, and exploration of the world:
+
+- Ground textures and terrain.
+- Grass, dirt, sand, stone, and paved surfaces.
+- Paths, roads, walkways, trails, and bridges.
+- Trees, vegetation, rocks, cliffs, coastlines, and water.
+- Pillars, columns, walls, railings, fences, gates, and archways.
+- Buildings and their complete exterior architecture.
+- Building interiors and furniture.
+- Every accessible floor and individual room.
+- Staircases, elevators, escalators, ladders, and scaffolding.
+- NPC placements, schedules, and navigation.
+- Lighting, shadows, weather, and environmental animations.
+- Hidden locations, remote facilities, and exploration areas.
+- All existing world destinations and their connections.
+
+The finished result must feel like an interactive recreation of the actual GX world, not the old RPG maps with new decorations placed on top.
+
+**IMPORTANT: Rebuild the actual playable environments. Do not merely create a design document, mockup, reference gallery, or list of proposed changes.**
+
+---
+
+# 1. COMPLETE WORLD AUDIT AND REFERENCE RESEARCH
+
+Before modifying anything:
+
+1. Inspect the entire existing project.
+2. Identify every existing exterior map, interior map, building, island area, remote location, transportation route, NPC placement, terrain tileset, and environmental asset.
+3. Identify which maps were changed during the previous Phase 8 update and why those changes failed to create a sufficiently noticeable transformation.
+4. Research Yu-Gi-Oh! GX anime references showing the Academy Island from different angles and locations.
+5. Study establishing shots, campus scenes, dormitory scenes, outdoor conversations, duel locations, forest scenes, harbor scenes, and interior environments.
+6. Use multiple references for each recognizable location whenever possible.
+
+Prioritize authentic GX reference material over generic anime-school design.
+
+Distinguish between:
+- Details directly visible in the anime.
+- Details inferred from multiple reference scenes.
+- New connective spaces that must be designed because the anime does not show them.
+
+Where an area is not fully documented in the anime, create a believable continuation that matches the established architecture, geography, and visual identity.
+
+Do not invent details and falsely claim they are canon.
+
+---
+
+# 2. REBUILD THE ENTIRE ISLAND GEOGRAPHY
+
+Redesign the island as one coherent geographical environment.
+
+Do not focus exclusively on the Academy campus.
+
+The complete island should include its major districts, natural environments, facilities, remote locations, and connecting routes.
+
+Reconstruct and improve:
+
+- Main Duel Academy campus.
+- Slifer Red dormitory district.
+- Ra Yellow dormitory district.
+- Obelisk Blue Boys dormitory district.
+- Obelisk Blue Girls dormitory district.
+- Grand Duel Arena district.
+- Amphitheater and lecture facilities.
+- Cafeteria and student facilities.
+- Library and study facilities.
+- Harbor, docks, and ferry landing.
+- Forests and wooded paths.
+- Beaches and coastal environments.
+- Cliffs and elevated terrain.
+- Mountains and rocky areas where appropriate.
+- Training grounds.
+- Outdoor duel locations.
+- Abandoned structures.
+- Hidden pathways.
+- Caves and underground areas.
+- Laboratories and research facilities.
+- Ruins and secret locations.
+- Remote island facilities.
+- Existing story-specific locations.
+
+Every district should have a recognizable identity.
+
+The player should be able to understand where they are based on the environment, architecture, terrain, signage, and surrounding landmarks.
+
+## Geography and Spatial Relationships
+
+Establish believable relationships between locations.
+
+For example:
+- The campus should connect naturally to its surrounding grounds.
+- Dormitory districts should occupy distinct locations.
+- Paths should connect buildings logically.
+- Forest trails should lead somewhere meaningful.
+- Coastal routes should connect to appropriate harbor areas.
+- Remote facilities should feel appropriately separated from the main campus.
+- Elevation changes should be reflected in the actual terrain and navigation.
+
+Avoid disconnected maps that feel like separate game levels without geographical continuity.
+
+Where loading transitions are required, preserve the illusion of a connected island.
+
+---
+
+# 3. COMPLETE TERRAIN AND GROUND REDESIGN
+
+This is a major requirement.
+
+The ground itself must be redesigned throughout the entire world.
+
+Do not keep the old ground tiles and simply place new buildings on top.
+
+Create appropriate terrain tiles and transitions for:
+
+- Campus grass.
+- Dormitory lawns.
+- Decorative gardens.
+- Dirt paths.
+- Worn walking trails.
+- Stone walkways.
+- Paved campus roads.
+- Courtyard flooring.
+- Building entrances.
+- Outdoor stair landings.
+- Beach sand.
+- Rocky shorelines.
+- Forest floors.
+- Mountain terrain.
+- Cliff edges.
+- Wet ground.
+- Water edges.
+- Indoor flooring.
+- Underground flooring.
+- Arena surfaces.
+- Harbor and dock surfaces.
+
+Terrain must transition naturally.
+
+Do not use abrupt, visually disconnected tile boundaries unless the environment intentionally calls for them.
+
+Implement:
+- Terrain edge tiles.
+- Corner transitions.
+- Grass-to-dirt transitions.
+- Dirt-to-stone transitions.
+- Water-to-shore transitions.
+- Elevation transitions.
+- Path borders.
+- Decorative ground details.
+- Appropriate shadows and depth.
+
+Create different variations of the same terrain so large areas do not look like repetitive tile patterns.
+
+The campus should have recognizable landscaped areas rather than enormous flat grass rectangles.
+
+---
+
+# 4. PATHS, ROADS, WALKWAYS AND NAVIGATION
+
+Rebuild the island's path network.
+
+Paths must be designed as part of the geography, not randomly drawn lines between buildings.
+
+Create:
+- Main campus walkways.
+- Secondary student paths.
+- Dormitory access paths.
+- Forest trails.
+- Coastal walking paths.
+- Bridges.
+- Stone paths.
+- Outdoor stairways.
+- Connecting corridors.
+- Courtyard routes.
+- Hidden shortcuts.
+- Elevated walkways.
+- Service paths.
+- Paths around major buildings.
+
+Paths should have appropriate width, borders, materials, turns, intersections, and environmental details.
+
+Where the anime shows recognizable campus routes or landmarks, recreate their arrangement as faithfully as possible.
+
+## Navigation Rules
+
+Every visible path should have a logical destination.
+
+The player must be able to:
+- Walk along all intended paths.
+- Enter connected buildings.
+- Reach dormitories.
+- Access outdoor facilities.
+- Explore remote locations.
+- Use intended shortcuts.
+- Cross bridges.
+- Traverse slopes and stairs.
+- Return from remote locations.
+
+Do not create decorative pathways that terminate against walls or inaccessible terrain.
+
+Run reachability checks across the actual walkable areas.
+
+---
+
+# 5. COMPLETE ENVIRONMENTAL OBJECT AND STRUCTURE REDESIGN
+
+Rebuild and reposition environmental objects throughout the island.
+
+This includes, but is not limited to:
+
+## Architecture and Structures
+- Pillars.
+- Columns.
+- Archways.
+- Fences.
+- Railings.
+- Walls.
+- Gates.
+- Balconies.
+- Roof structures.
+- Staircases.
+- Bridges.
+- Signposts.
+- Streetlights.
+- Decorative lamps.
+- Statues.
+- Fountains.
+- Pergolas.
+- Benches.
+- Outdoor seating.
+- Campus banners.
+- Flags.
+- Notice boards.
+
+## Natural Scenery
+- Trees.
+- Bushes.
+- Flowers.
+- Shrubs.
+- Rocks.
+- Grass variations.
+- Fallen leaves.
+- Forest vegetation.
+- Coastal plants.
+- Water details.
+- Ponds.
+- Shoreline rocks.
+- Environmental decorations.
+
+## Campus Objects
+- Vending machines.
+- Trash cans.
+- Outdoor tables.
+- Student gathering areas.
+- Duel-related equipment.
+- Training equipment.
+- Trophy displays.
+- Campus signs.
+- Decorative GX-themed objects.
+
+Objects must be placed intentionally.
+
+Do not randomly scatter decorations.
+
+Consider:
+- Architecture.
+- Walking routes.
+- Sightlines.
+- Collision.
+- NPC movement.
+- Building entrances.
+- Environmental purpose.
+- Reference accuracy.
+
+Every object must have an appropriate visual and spatial purpose.
+
+Pillars should support or decorate appropriate structures. Benches should be positioned where people would reasonably sit. Trees should complement landscaping rather than obstruct important paths.
+
+Do not block doorways, staircases, important landmarks, or NPC routes.
+
+---
+
+# 6. COMPLETE EXTERIOR ARCHITECTURAL RECONSTRUCTION
+
+Redesign the exterior of every major building.
+
+Do not merely recolor the existing buildings.
+
+Rebuild their:
+- Silhouettes.
+- Roofs.
+- Walls.
+- Windows.
+- Doors.
+- Entrances.
+- Columns.
+- Decorative trim.
+- Balconies.
+- Exterior staircases.
+- Surrounding landscaping.
+- Building-specific architectural details.
+
+## Main Academy Building
+
+Reconstruct the recognizable main Academy structure and surrounding grounds.
+
+Include appropriate:
+- Entrance architecture.
+- Main exterior façade.
+- Windows.
+- Roof structure.
+- Columns.
+- Entrance steps.
+- Surrounding paths.
+- Courtyard connections.
+- Exterior decorative details.
+
+## Slifer Red
+
+Maintain its distinct identity and appropriate modest student-oriented architectural design.
+
+## Ra Yellow
+
+Maintain its distinct architectural identity and grounds.
+
+## Obelisk Blue Boys
+
+Preserve and improve the French Chateau-inspired architecture.
+
+## Obelisk Blue Girls
+
+Preserve and improve the Coastal Rose Villa-inspired architecture.
+
+These must remain two distinct locations, not two recolors of one building.
+
+## Other Facilities
+
+Redesign the exteriors of:
+- Grand Duel Arena.
+- Amphitheater.
+- Cafeteria.
+- Library.
+- Shops.
+- Harbor facilities.
+- Training facilities.
+- Laboratories.
+- Other existing structures.
+
+Each must look appropriate to its purpose and the GX world.
+
+---
+
+# 7. COMPLETE INTERIOR RECONSTRUCTION
+
+Every important building needs a genuine interior redesign.
+
+Do not reuse one generic interior across the entire island.
+
+Reconstruct:
+- Entrance halls.
+- Reception areas.
+- Corridors.
+- Classrooms.
+- Lecture halls.
+- Offices.
+- Libraries.
+- Cafeterias.
+- Lounges.
+- Common rooms.
+- Bedrooms.
+- Bathrooms or washroom spaces where appropriate.
+- Storage rooms.
+- Study rooms.
+- Training facilities.
+- Duel facilities.
+- Utility rooms.
+- Connecting stairwells.
+
+Each interior needs appropriate:
+- Flooring.
+- Walls.
+- Windows.
+- Doors.
+- Lighting.
+- Furniture.
+- Decorations.
+- Room proportions.
+- Architecture.
+- Interactive objects.
+
+The interiors must visibly match their exterior buildings.
+
+Do not create a beautiful exterior with a generic, unrelated interior.
+
+---
+
+# 8. FULLY EXPLORABLE MULTI-FLOOR BUILDINGS
+
+This is one of the most important systems in the entire update.
+
+Buildings with multiple floors must have all intended floors accessible and explorable.
+
+For example, if Ra Yellow is designed as a five-floor dormitory:
+
+- Floor 1 must be explorable.
+- Floor 2 must be explorable.
+- Floor 3 must be explorable.
+- Floor 4 must be explorable.
+- Floor 5 must be explorable.
+
+Every floor needs its own layout.
+
+If a floor has twenty rooms, those rooms must be individually implemented if they are advertised as accessible.
+
+Do not generate twenty identical copies.
+
+Every accessible room must have a distinct identity.
+
+## Room Requirements
+
+Every room should have its own:
+- Layout.
+- Furniture placement.
+- Bed arrangement.
+- Desk arrangement.
+- Decorations.
+- Wall details.
+- Lighting.
+- Storage.
+- Personal belongings.
+- Room occupant where appropriate.
+- Interactions.
+- Unique environmental details.
+
+Examples:
+- Different student posters.
+- Different card collections.
+- Different bookshelves.
+- Trophies and achievements.
+- Clothing and accessories.
+- Different desk arrangements.
+- Personal photographs.
+- Different beds and furniture.
+- Decorative plants.
+- Windows and views.
+- Individual student personalities reflected in room design.
+
+Some rooms should contain named characters, while others can belong to ordinary students.
+
+Respect existing character identities, dorm assignments, story continuity, and NPC relationships.
+
+## Floor Registry
+
+Implement a scalable, data-driven system containing:
+
+- Building ID.
+- Floor ID.
+- Floor number.
+- Floor name.
+- Floor layout.
+- Connected hallways.
+- Room IDs.
+- Door connections.
+- Staircase connections.
+- Elevator connections.
+- Escalator connections.
+- NPC placements.
+- Floor-specific activities.
+- Floor-specific events.
+
+Different buildings may have different floor counts.
+
+Do not force all buildings to use the same layout.
+
+Where the anime does not establish the exact floor count, use a reasonable architectural interpretation and identify it as such in the final report.
+
+---
+
+# 9. FUNCTIONAL VERTICAL TRAVERSAL
+
+Every visible traversal structure must work when it is presented as accessible.
+
+Implement:
+- Indoor staircases.
+- Outdoor staircases.
+- Spiral staircases.
+- Elevators.
+- Escalators.
+- Ladders.
+- Scaffolding.
+- Catwalks.
+- Bridges.
+- Elevated walkways.
+- Rooftop access.
+- Balconies.
+- Raised platforms.
+- Service passages.
+
+If the player sees a staircase leading to another floor, the player must be able to walk up it.
+
+If an escalator is present, the player must be able to use it.
+
+If an elevator is present, the player must be able to interact with it and travel to valid floors.
+
+If scaffolding is presented as climbable, the player must be able to climb it.
+
+Do not create fake decorative stairs or ladders that lead nowhere.
+
+Implement correct:
+- Player positioning.
+- Floor transitions.
+- Camera transitions.
+- Collision.
+- Navigation.
+- Return paths.
+- NPC traversal.
+- Save-state compatibility.
+- Appropriate movement animations where supported.
+
+A floor selection interface may supplement an elevator, but it must not replace physical exploration of the building.
+
+---
+
+# 10. DOORWAYS AND ROOM ACCESS
+
+Every advertised accessible room must have a functioning entrance.
+
+The player must be able to:
+- Walk through hallways.
+- Open accessible doors.
+- Enter individual rooms.
+- Leave rooms.
+- Access stairwells.
+- Reach upper floors.
+- Explore connecting corridors.
+- Return to the outside.
+
+Preserve the player's intended entry position when leaving an interior.
+
+Prevent:
+- One-way doors without deliberate purpose.
+- Rooms with no exits.
+- Missing floor connections.
+- Elevators pointing to nonexistent floors.
+- Staircases leading nowhere.
+- Inaccessible advertised rooms.
+- Players spawning inside objects.
+- Collision-blocked entrances.
+- Accidental soft-locks.
+
+Use consistent transition effects and doorway behavior.
+
+---
+
+# 11. COMPLETE NPC REPOSITIONING AND POPULATION REDESIGN
+
+Do not simply retain the old NPC positions.
+
+Reposition the NPC population after the world geography and map layouts have been rebuilt.
+
+This includes the existing cast, ordinary students, faculty, staff, duelists, and other established NPCs.
+
+NPCs must be placed intentionally based on:
+- Their identities.
+- Their dorms.
+- Their occupations.
+- Their story roles.
+- Their daily schedules.
+- Their relationships.
+- Their current missions.
+- The purpose of each location.
+
+Examples:
+- Students walking along campus paths.
+- Students gathering outside dormitories.
+- Students inside dormitory common rooms.
+- Students occupying individual rooms.
+- Students attending classes.
+- Students studying in the library.
+- Students eating in the cafeteria.
+- Faculty in classrooms and offices.
+- Duelists training in arenas.
+- Staff working in appropriate facilities.
+- Students gathering in courtyards.
+- Characters visiting specific locations during story events.
+
+Avoid empty buildings and empty campus areas.
+
+Also avoid overcrowding locations with unnecessary NPCs.
+
+Create a believable distribution throughout the entire island.
+
+## NPC Schedules
+
+Rework existing schedules to match the new geography.
+
+Support:
+- Morning routines.
+- Class periods.
+- Lunch periods.
+- Afternoon activities.
+- Evening routines.
+- Nighttime locations.
+- Weekday schedules.
+- Weekend schedules.
+- Weather-dependent behavior.
+- School events.
+- Story-specific appearances.
+
+NPCs should be able to move between locations and floors using valid paths.
+
+Where practical, NPCs should physically use stairs, elevators, and other traversal structures.
+
+Do not teleport NPCs through walls or place them in unreachable areas.
+
+Preserve existing dialogue, relationship progression, bond levels, missions, and important character interactions.
+
+Story-critical NPCs must not disappear from required mission locations because of their normal schedule.
+
+---
+
+# 12. ENVIRONMENTAL INTERACTIVITY
+
+The reconstructed world should reward exploration.
+
+Add appropriate interactions to the environment.
+
+Examples:
+- Benches that can be used.
+- Vending machines.
+- Notice boards.
+- Bookshelves.
+- Trophy displays.
+- Posters.
+- Student desks.
+- Dormitory furniture.
+- Card collections.
+- Hidden containers.
+- Environmental clues.
+- Lore objects.
+- Secret entrances.
+- Optional quest discoveries.
+- Training equipment.
+- Duel practice areas.
+- Interactive facilities.
+
+Add room-specific dialogue and activities where appropriate.
+
+Not every room needs a major quest, but every room should feel deliberately designed.
+
+Avoid empty filler rooms.
+
+---
+
+# 13. DAY/NIGHT, WEATHER, LIGHTING AND ATMOSPHERE
+
+Integrate the redesigned environments with the existing time and weather systems.
+
+The same location should feel different depending on:
+- Time of day.
+- Weather.
+- Current school events.
+- Story events.
+- NPC population.
+
+Examples:
+- Morning sunlight across campus.
+- Evening shadows.
+- Nighttime building illumination.
+- Rain on outdoor paths.
+- Wet ground.
+- Appropriate indoor lighting.
+- Wind through trees.
+- Environmental water animation.
+- Subtle ambient effects.
+
+Preserve the established GX atmosphere.
+
+Do not introduce visual effects that obscure gameplay or make the pixel art blurry.
+
+---
+
+# 14. PIXEL ART AND VISUAL PRESENTATION
+
+Maintain the established GBA-inspired rendering style.
+
+The goal is professionally designed pixel art with clearly visible pixels.
+
+Requirements:
+- Crisp pixel edges.
+- Consistent sprite scale.
+- Consistent tile scale.
+- Detailed terrain.
+- Distinct architectural silhouettes.
+- Carefully designed interior tiles.
+- Recognizable GX color palettes.
+- Appropriate shadows.
+- Consistent object proportions.
+- Detailed environmental decoration.
+- No blurry textures.
+- No generic modern 3D school assets.
+- No placeholder blocks presented as finished architecture.
+- No recoloring the existing maps and claiming a reconstruction.
+
+Build reusable, detailed environment asset sets for:
+- Grass.
+- Dirt.
+- Stone.
+- Sand.
+- Water.
+- Cliffs.
+- Trees.
+- Bushes.
+- Buildings.
+- Roofs.
+- Windows.
+- Doors.
+- Pillars.
+- Columns.
+- Fences.
+- Railings.
+- Stairs.
+- Furniture.
+- Lighting.
+- Interior walls.
+- Interior floors.
+- Environmental objects.
+
+Use building-specific tiles and architectural assets where necessary.
+
+The island should look cohesive while still having clearly distinct regions.
+
+---
+
+# 15. WORLD CONNECTIONS AND SURROUNDING DESTINATIONS
+
+Do not break existing transportation or connections.
+
+Preserve and improve:
+- Harbor routes.
+- Ferry connections.
+- Mainland destinations.
+- Regional towns.
+- Train connections.
+- Other existing islands.
+- Remote facilities.
+- Existing story destinations.
+
+The surrounding world must retain its own unique environment and architecture.
+
+Do not make the island feel like the only properly designed location while all other destinations remain unfinished.
+
+Where an existing location is part of the playable world, audit its appearance and connectivity as part of this reconstruction.
+
+Do not invent new major story locations without checking the existing campaign and maps first.
+
+---
+
+# 16. TECHNICAL IMPLEMENTATION AND PERFORMANCE
+
+Extend the existing map and rendering architecture.
+
+Do not replace the game's entire engine.
+
+Create or improve a data-driven environment system for:
+- Island districts.
+- Maps.
+- Terrain.
+- Structures.
+- Buildings.
+- Floors.
+- Rooms.
+- Doorways.
+- Stairs.
+- Elevators.
+- Escalators.
+- Ladders.
+- Scaffolding.
+- NPC navigation.
+- Interactions.
+- Environmental objects.
+
+Give every map, building, floor, room, and traversal connection a stable ID.
+
+Preserve existing map IDs wherever possible.
+
+If maps must be replaced or divided:
+- Maintain compatibility with existing mission references.
+- Update all relevant warps.
+- Migrate saved positions safely.
+- Preserve story progression.
+- Prevent broken NPC references.
+- Prevent duplicated maps or NPCs.
+
+## Performance
+
+The world may contain many floors and rooms.
+
+Do not load every room and NPC simultaneously.
+
+Use the existing loading system or implement appropriate lazy loading:
+- Load the current area.
+- Load nearby connected spaces when necessary.
+- Suspend distant areas.
+- Preserve important NPC state.
+- Preserve room-specific state.
+- Prevent duplicate NPCs after transitions.
+- Avoid excessive memory usage.
+- Maintain stable performance on supported devices.
+
+---
+
+# 17. EXISTING GAMEPLAY AND CONTENT MUST BE PRESERVED
+
+This update is an environmental reconstruction.
+
+It is not permission to remove, simplify, or rewrite unrelated gameplay systems.
+
+Preserve:
+
+## Card Database
+- All 3,239 existing card database entries.
+- Authentic Yu-Gi-Oh! card artwork.
+- Card-art lookup and display.
+- Existing card effects and verification data.
+
+## Starting Decks
+- 3,186 Casual custom starting-deck availability.
+- 3,166 Competitive Retro Banlist availability.
+- All 53 Special Unlock cards and their unlock rules.
+- All five existing starter decks.
+
+## Character Systems
+- Character Creator.
+- Body and face customization.
+- Clothing inventory.
+- Wardrobe and shops.
+- Dyes and customization unlocks.
+- Character presets.
+- Deck Builder.
+- Card Bank.
+
+## Duel Systems
+- Duel engine.
+- Chain resolution.
+- Summoning mechanics.
+- Tribute Summoning.
+- Fusion Summoning.
+- Card effects.
+- AI opponents.
+- Duel UI.
+- Card previews.
+- Bladedge tribute summon fix.
+- Existing battle timer behavior.
+
+## Story and Progression
+- All 80 campaign missions.
+- All 30 optional character episodes.
+- All three endings.
+- All 14 lore entries.
+- All 16 post-game Academy Legacy contracts.
+- Existing mission consequences.
+- Character relationships.
+- NPC bond progression.
+- New Game+.
+- Existing save profiles and migrations.
+
+## Other Modes
+- Endless Mode.
+- Online infrastructure.
+- Existing shops.
+- Inventory.
+- Rewards.
+- Progression systems.
+- Day/night and weather.
+- Existing world events.
+
+Do not sacrifice working content to complete the environmental redesign.
+
+---
+
+# 18. REQUIRED IMPLEMENTATION ORDER
+
+Complete the actual implementation in this order:
+
+1. Audit every existing island and world map.
+2. Identify the reasons the previous update failed visually.
+3. Gather and analyze multiple GX anime environmental references.
+4. Establish the new island geography and district layout.
+5. Redesign all ground and terrain tiles.
+6. Rebuild paths, roads, walkways, trails, bridges, and navigation.
+7. Redesign environmental objects, pillars, columns, fences, railings, and landscaping.
+8. Rebuild the exterior architecture of every major building.
+9. Implement the scalable multi-floor building architecture.
+10. Rebuild all major building interiors.
+11. Create unique floor layouts and individual rooms.
+12. Implement functional vertical traversal.
+13. Reposition all NPCs throughout the reconstructed world.
+14. Rework NPC schedules and navigation.
+15. Add environmental interactions and exploration details.
+16. Integrate lighting, weather, and day/night behavior.
+17. Reconnect all maps, transportation routes, and remote destinations.
+18. Verify existing story missions and save compatibility.
+19. Run comprehensive technical and navigation tests.
+20. Inspect the actual rendered world wherever browser testing is available.
+
+Do not stop after the audit or initial implementation plan.
+
+Do not mark the phase complete while major environments still use the old layouts.
+
+---
+
+# 19. REQUIRED VERIFICATION
+
+Run automated checks for:
+
+## World Geography
+- All expected maps exist.
+- All intended districts are connected.
+- Terrain transitions are valid.
+- Walkable paths connect their intended destinations.
+- No major advertised area is inaccessible.
+
+## Buildings and Floors
+- Every building references valid floors.
+- Every floor references valid rooms.
+- Every accessible room has valid entrance and exit connections.
+- Every intended floor is reachable.
+- All staircases connect valid floors.
+- All elevators reference valid destinations.
+- All escalators connect valid areas.
+- All climbable ladders and scaffolding have valid traversal.
+- No missing floor connections.
+
+## Collision and Navigation
+- No blocked building entrances.
+- No inaccessible paths.
+- No collision-blocked stairs.
+- No invalid room transitions.
+- No players spawning inside walls or objects.
+- No soft-locks.
+- All intended areas are reachable from their appropriate entrances.
+- Players can return from every intended interior.
+
+## NPCs
+- NPCs spawn at valid locations.
+- NPCs do not spawn inside walls.
+- NPCs do not block essential doors.
+- NPC schedules reference valid maps and floors.
+- NPCs do not duplicate after transitions.
+- NPCs can navigate their intended routes.
+- Story-critical NPCs remain accessible.
+
+## Existing Systems
+- Campaign missions still load.
+- Mission-specific maps remain valid.
+- Character episodes remain valid.
+- Existing saves migrate correctly.
+- New Game+ remains functional.
+- Existing duel systems remain intact.
+- Card database counts remain intact.
+- Character customization remains functional.
+
+## Performance
+- No major rendering regressions.
+- No excessive simultaneous room loading.
+- No duplicate NPC processing.
+- No significant performance degradation.
+
+Where browser testing is available, physically inspect and navigate the redesigned environments.
+
+If browser testing is unavailable, state that clearly.
+
+Programmatic map checks do not prove that the environment visually resembles GX.
+
+---
+
+# 20. FINAL COMPLETION REPORT
+
+At completion, provide a detailed report containing:
+
+1. Total world maps audited.
+2. Total maps actually redesigned.
+3. Every island district rebuilt.
+4. Every terrain and ground category updated.
+5. Every path and navigation network updated.
+6. Environmental objects and structures redesigned.
+7. Every building exterior redesigned.
+8. Every building interior redesigned.
+9. Floor counts for every multi-floor building.
+10. Room counts for each floor.
+11. Number of individually explorable rooms.
+12. Unique room-design verification.
+13. Functional staircases, elevators, escalators, ladders, scaffolding, and bridges.
+14. NPC repositioning and population changes.
+15. NPC schedule and navigation improvements.
+16. Environmental interactions added.
+17. Remote locations and transportation improvements.
+18. Anime references used.
+19. Existing gameplay systems preserved.
+20. Save migration results.
+21. Production build results.
+22. TypeScript results.
+23. Collision and navigation results.
+24. Actual browser testing results, if available.
+25. Remaining incomplete locations or approximations.
+
+Be completely honest about what was actually implemented.
+
+Do not report a building as fully redesigned if only its exterior changed.
+
+Do not report a floor as explorable if it is only represented by a menu.
+
+Do not report a room as complete if it is a duplicated generic placeholder.
+
+Do not report NPC navigation as complete if NPCs simply teleport between unrelated areas.
+
+Do not report the island as reconstructed if the old ground, paths, buildings, and object placement remain substantially unchanged.
+
+# FINAL GOAL
+
+Deliver a complete, visually transformative, highly faithful recreation of Duel Academy Island and its surrounding world from Yu-Gi-Oh! GX.
+
+The player should be able to explore the island naturally, walk its paths, cross its grounds, visit its landmarks, enter buildings, explore multiple floors, visit unique rooms, climb stairs, use elevators and escalators, discover remote locations, interact with the environment, and encounter NPCs throughout a believable living world.
+
+Every part of the world must feel intentionally designed.
+
+**The goal is not to make the old world look slightly better. The goal is to make the player feel like they are exploring the actual world of Yu-Gi-Oh! GX.**
+
+Implement the complete reconstruction while preserving all existing gameplay, story, card, character, and save systems.

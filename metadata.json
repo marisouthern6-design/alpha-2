@@ -1,0 +1,8 @@
+{
+  "name": "Yu-Gi-Oh! GX: Duelist Unbound",
+  "description": "A 16-bit pixel-art Yu-Gi-Oh! GX Duel Academy RPG inspired by Pokémon Unbound, featuring character customization, explorable island zones, branching NPC dialogue, and persistent saves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

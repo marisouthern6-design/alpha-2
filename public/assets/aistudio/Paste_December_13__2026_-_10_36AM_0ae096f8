@@ -1,0 +1,981 @@
+
+# PHASE 9.5 — COMPLETE SOLID VISION SYSTEM
+## UNIVERSAL HOLOGRAPHIC MONSTERS, SPELLS, TRAPS, FIELD ENVIRONMENTS & AUTHENTIC GX DUEL PRESENTATION
+
+This is a major expansion and completion of the Phase 9 Holographic Duel Monster System.
+
+The current implementation includes 18 featured procedural monster models, archetype-based rigs, card-art hologram prisms, a Three.js rendering stage, and attribute-driven combat effects.
+
+THIS IS NOT THE FINAL SCOPE.
+
+The ultimate objective is to implement a complete Yu-Gi-Oh! GX-inspired Solid Vision system in which EVERY SINGLE CARD in the existing card database receives an appropriate holographic representation and visual lifecycle.
+
+The system must cover:
+- Every Monster Card.
+- Every Normal Spell.
+- Every Quick-Play Spell.
+- Every Continuous Spell.
+- Every Equip Spell.
+- Every Field Spell.
+- Every Ritual Spell.
+- Every Normal Trap.
+- Every Continuous Trap.
+- Every Counter Trap.
+- Every Trap Monster.
+- Every face-down Set card.
+- Every activated, resolved, negated, destroyed, or removed card state.
+
+Do not limit the system to 18 monsters, selected popular cards, or a handful of showcase effects.
+
+The existing 18 featured monster models must remain and become the first entries in a much larger universal holographic content system.
+
+The goal is for the player to feel as though they are watching a real GX-era Solid Vision duel, with holographic monsters, enormous projected Spell and Trap cards, animated effects, and environments that transform when Field Spells are activated.
+
+==================================================
+PART 1 — INSPECT AND PRESERVE THE EXISTING PROJECT
+==================================================
+
+Before modifying anything:
+
+1. Inspect the existing Three.js hologram implementation.
+2. Inspect DuelHologramStage.tsx.
+3. Inspect DuelCombatFxLayer.tsx.
+4. Inspect hologramModels.ts.
+5. Inspect the actual duel field DOM and zone identifiers.
+6. Inspect the duel action event system.
+7. Inspect the existing card database and artwork endpoint.
+8. Inspect how Monsters, Spells, Traps, Equip Cards, Field Spells, and Trap Monsters are represented in the actual duel engine.
+9. Inspect all existing summon, activation, chain, resolution, destruction, negation, equip, and field spell mechanics.
+10. Identify how card instances are tracked across zones.
+
+Preserve:
+- Existing Three.js integration.
+- All 18 Tier 1 featured models.
+- Existing archetype and monster-type rigs.
+- Existing attribute visual palettes.
+- Existing duel action event sequencing.
+- Existing duel engine and chain resolution.
+- Existing damage calculations.
+- Existing card artwork retrieval.
+- Existing duel UI and player controls.
+- Existing fast-forward and animation skip controls.
+- Existing quality settings.
+- Existing save compatibility.
+- All Phase 1–9 content.
+
+Do not replace working systems unnecessarily.
+
+The hologram system is a visual representation of the actual duel engine. It must never independently determine card effects, battle results, damage, destruction, or card movement.
+
+==================================================
+PART 2 — UNIVERSAL CARD COVERAGE
+==================================================
+
+Create a Universal Solid Vision Registry.
+
+Every card in the existing 3,239-card database must receive a deterministic visual classification and rendering strategy.
+
+Do not assume only monsters need holograms.
+
+Every card must be represented according to its actual card type and current duel state.
+
+Create a registry containing:
+
+- Card passcode.
+- Card name.
+- Card type.
+- Monster type, where applicable.
+- Attribute, where applicable.
+- Archetype, where applicable.
+- Summon or activation presentation.
+- Active visual representation.
+- Animation profile.
+- Destruction or resolution presentation.
+- Required visual assets.
+- Rendering tier.
+- Asset availability status.
+- Visual verification status.
+
+The registry must be generated from the actual card database.
+
+Do not manually create a short list and claim universal coverage.
+
+Every card must have a valid presentation profile.
+
+If new cards are added to the database later, they must automatically receive an appropriate default Solid Vision presentation.
+
+No card should silently disappear because it lacks a custom model.
+
+==================================================
+PART 3 — UNIVERSAL MONSTER HOLOGRAM SYSTEM
+==================================================
+
+Every Monster Card must generate a holographic monster presentation when successfully summoned.
+
+This includes:
+- Normal Monsters.
+- Effect Monsters.
+- Fusion Monsters.
+- Ritual Monsters.
+- Gemini Monsters.
+- Spirit Monsters.
+- Union Monsters.
+- Toon Monsters.
+- Flip Monsters.
+- Tuner-free Synchro-free historical card categories already supported by the existing database.
+- Other supported monster classifications.
+- Boss monsters.
+- Anime-exclusive showcase monsters.
+
+Do not restrict holograms to famous monsters or the 18 existing Tier 1 models.
+
+MONSTER MODEL COVERAGE
+
+Expand the existing three-tier system into a universal monster presentation pipeline.
+
+TIER 1 — SIGNATURE BESPOKE MODELS
+
+Preserve the existing 18 featured models and expand the roster.
+
+Create dedicated, recognizable models for important GX monsters and other prominent cards where practical.
+
+Use custom geometry, textures, recognizable silhouettes, rigging, animation profiles, and signature visual effects.
+
+The existing 18 models are the beginning, not the final content limit.
+
+TIER 2 — ARCHETYPE-SPECIFIC MODELS
+
+Create reusable procedural model families for every supported archetype and monster family.
+
+Examples:
+- HERO.
+- Elemental HERO.
+- Destiny HERO.
+- Cyber Dragon.
+- Ancient Gear.
+- Armed Dragon.
+- Blue-Eyes.
+- Dark Magician.
+- Red-Eyes.
+- Toon.
+- Crystal Beast.
+- Sacred Beast.
+- Vampire.
+- Fiend.
+- Dragon.
+- Machine.
+- Warrior.
+- Spellcaster.
+- Beast.
+- Winged Beast.
+- Aqua.
+- Dinosaur.
+- Zombie.
+- Fairy.
+- Insect.
+- Reptile.
+- Plant.
+- Pyro.
+- Thunder.
+- Rock.
+- Sea Serpent.
+- Fish.
+
+Archetype-specific visual profiles must preserve the recognizable identity of the monster family.
+
+TIER 3 — UNIVERSAL CARD-SPECIFIC HOLOGRAPHIC REPRESENTATIONS
+
+Every remaining monster must still receive a distinct presentation derived from its own authentic card artwork.
+
+Do not use one identical generic monster for every unclassified card.
+
+Build an automated card-art-to-hologram pipeline using:
+- Authentic card artwork.
+- Foreground/background separation where possible.
+- Layered depth reconstruction.
+- Parallax movement.
+- Mesh extrusion.
+- Silhouette reconstruction.
+- Procedural body segmentation when appropriate.
+- Attribute-specific lighting.
+- Card-specific animation profiles.
+- Holographic particle effects.
+
+Where full 3D reconstruction is not technically achievable for a particular card, create a convincing animated 2.5D Solid Vision projection using that monster's actual artwork.
+
+The resulting visual must be card-specific and recognizable.
+
+A generic card prism is not an acceptable final monster presentation.
+
+Do not claim that a 2.5D artwork projection is a fully modeled 3D creature.
+
+MONSTER ANIMATIONS
+
+Each monster presentation must support:
+- Summoning appearance.
+- Idle animation.
+- Attack animation.
+- Defense animation.
+- Hit reaction.
+- Destruction animation.
+- Removal from field.
+- Flip-summon reveal.
+- Position-change animation where appropriate.
+
+Monster animations should vary by monster category.
+
+Examples:
+- Dragons flap wings, breathe energy, and perform aerial attacks.
+- Warriors draw weapons, strike, and defend.
+- Machines rotate mechanical components, charge weapons, and fire.
+- Spellcasters channel energy and cast attacks.
+- Beasts move, roar, and charge.
+- Winged monsters hover and perform aerial attacks.
+- Fiends use darker energy effects.
+- Aquatic monsters use water-based movement and attacks.
+
+Do not give every monster the same idle animation or attack animation.
+
+MONSTER POSITIONING
+
+ATTACK POSITION:
+- Full-size holographic monster.
+- Upright orientation.
+- Faces the opposing duelist.
+- Plays appropriate idle and attack animations.
+
+DEFENSE POSITION:
+- Defensive pose, crouch, shield, or horizontal defensive presentation.
+- Position clearly communicates defensive status.
+- Must remain visually distinct from Attack Position.
+
+FACE-DOWN DEFENSE:
+- Do not reveal monster identity or artwork.
+- Display a giant horizontal holographic card-back projection.
+- Position approximately 0.2 meters above the field.
+- X rotation approximately 90 degrees, with appropriate sideways orientation.
+- Use an authentic card-back design.
+- Remain concealed until flipped or otherwise revealed by actual game rules.
+
+FLIP SUMMON:
+- Trigger a visible holographic card reveal.
+- Rotate or shatter the concealed card-back projection.
+- Reveal the correct monster.
+- Materialize the monster hologram in the correct Monster Zone.
+- Only reveal the monster after the actual duel engine confirms the Flip Summon.
+
+==================================================
+PART 4 — UNIVERSAL SPELL CARD SOLID VISION
+==================================================
+
+EVERY SPELL CARD must have an appropriate holographic presentation when activated or placed on the field.
+
+Do not treat Spells as simple text notifications or small icons.
+
+NORMAL SPELLS
+
+When activated:
+1. Display the actual Spell Card as a large vertical holographic projection.
+2. Place it behind the player's monster formation.
+3. Reveal its authentic artwork.
+4. Play an activation animation.
+5. Trigger the corresponding visual effect.
+6. Resolve the actual card effect through the duel engine.
+7. Dissolve the temporary holographic projection after resolution.
+
+QUICK-PLAY SPELLS
+
+Use the same general presentation as Normal Spells, but with faster activation timing and more immediate visual effects.
+
+Allow opponent-side activation presentations when the actual duel rules permit it.
+
+RITUAL SPELLS
+
+Create an elaborate Ritual Summoning presentation:
+- Large vertical Spell projection.
+- Ritual summoning circle.
+- Appropriate Attribute and card-specific energy.
+- Energy gathering from the required monsters.
+- Animated ritual sequence.
+- Summoned monster materialization.
+
+The visual sequence must follow the actual Ritual Summon procedure and selected materials.
+
+CONTINUOUS SPELLS
+
+When activated:
+- Generate a large vertical holographic card projection.
+- Keep the projection visible in the appropriate Spell/Trap Zone.
+- Apply subtle continuous particle and energy effects.
+- Keep the card visibly active until it leaves the field or is negated according to the duel engine.
+
+Do not dissolve Continuous Spells after their initial activation.
+
+EQUIP SPELLS
+
+Equip Spells must visually interact with the monster they actually equip.
+
+When activated:
+1. Display the Spell Card hologram.
+2. Identify the actual equipped monster instance.
+3. Create an appropriate holographic attachment.
+4. Attach the visual effect to the target monster.
+
+Examples:
+- Weapons physically appear in the monster's hands.
+- Armor appears on the monster's body.
+- Energy boosts surround the monster.
+- Elemental effects change the monster's aura.
+- Mechanical upgrades attach to machine monsters.
+- Wings, shields, blades, or other appropriate equipment appear where applicable.
+
+Use TargetMonsterID or the existing equivalent card-instance reference.
+
+The attachment must follow the monster's movement and animations.
+
+When the target monster leaves the field or the Equip Spell is removed:
+- Remove the attachment.
+- Play a visual detachment or dissolution effect.
+- Keep actual destruction and effect resolution controlled by the duel engine.
+
+FIELD SPELLS — FULL ARENA TRANSFORMATION
+
+This is one of the highest-priority systems.
+
+Every Field Spell must be able to transform the duel arena into its own environment.
+
+Examples:
+
+SKYSCRAPER:
+- Replace the arena surroundings with a dramatic city skyline.
+- Add towering skyscrapers.
+- Create an elevated rooftop duel environment.
+- Use atmospheric lighting and distant city details.
+
+UMI:
+- Transform the arena into an aquatic environment.
+- Add ocean water, waves, underwater lighting, and atmospheric effects.
+- Preserve visibility of all duel zones.
+
+CLOCK TOWER PRISON:
+- Add the enormous clock tower environment.
+- Transform the sky and lighting.
+- Add mechanical clock elements and environmental atmosphere.
+
+OTHER FIELD SPELLS:
+- Derive the visual environment from the actual card artwork and effect identity.
+- Do not restrict environment transformations to the three examples above.
+
+FIELD SPELL LIFECYCLE:
+1. Display the Field Spell card projection.
+2. Begin an arena transformation.
+3. Crossfade the environment over approximately 1.5 seconds.
+4. Replace environment lighting, skybox, ground appearance, and appropriate props.
+5. Maintain the transformed environment while the Field Spell remains active.
+6. Restore or transition to the replacement Field Spell environment when the original leaves play.
+
+Field Spell transformations must not hide cards, duelists, LP displays, or critical UI.
+
+If the actual game has multiple Field Spell replacement rules, follow the duel engine.
+
+Do not allow two conflicting Field Spell environments to remain active simultaneously unless the actual rules explicitly support that state.
+
+==================================================
+PART 5 — UNIVERSAL TRAP CARD SOLID VISION
+==================================================
+
+EVERY Trap Card must have a holographic representation.
+
+SET NORMAL TRAPS:
+- Display a giant vertical face-down holographic card.
+- Use the authentic card-back appearance.
+- Place it behind the monster formation in its actual Spell/Trap Zone.
+- Do not reveal its name, artwork, effect, or identity to the opponent.
+
+ACTIVATED NORMAL TRAPS:
+1. Play a 180-degree flip animation.
+2. Reveal the authentic card artwork.
+3. Display the large vertical card projection.
+4. Trigger a card-specific effect animation.
+5. Resolve the actual chain.
+6. Dissolve the card projection when the engine removes it.
+
+CONTINUOUS TRAPS:
+- Reveal when activated.
+- Remain as a persistent vertical holographic card projection.
+- Maintain a continuous visual aura.
+- Disappear only when removed or otherwise no longer active.
+
+COUNTER TRAPS:
+- Create faster, more dramatic activation effects.
+- Use a distinctive defensive or interception presentation.
+- Show the counter effect at the correct point in chain resolution.
+- Do not visually negate anything unless the duel engine confirms the negation.
+
+TRAP MONSTERS:
+Cards such as Embodiment of Apophis must:
+1. Appear as a Trap Card projection.
+2. Flip face-up.
+3. Begin a transformation animation.
+4. Move toward an available Monster Zone.
+5. Materialize as an appropriate full monster hologram.
+6. Occupy the correct zones and follow the actual engine's card-instance rules.
+
+The hologram must reflect the real game state.
+
+==================================================
+PART 6 — UNIVERSAL HOLOGRAPHIC CARD BACKS
+==================================================
+
+Create a unified holographic card-back asset for every face-down card.
+
+Requirements:
+- Authentic Yu-Gi-Oh!-style card back.
+- Correct card proportions.
+- Holographic surface.
+- Appropriate perspective.
+- Distinct monster and Spell/Trap placement.
+- No accidental card identity disclosure.
+- Correct opponent-side mirroring.
+
+Monster Set cards use the horizontal battlefield presentation.
+
+Set Spell/Trap cards use the vertical standing presentation.
+
+The system must preserve concealed information even if the local player can inspect their own card.
+
+==================================================
+PART 7 — FIVE-ZONE DUEL FIELD COORDINATE SYSTEM
+==================================================
+
+Implement consistent world-space hologram anchors for both players.
+
+STANDARD FIELD:
+- Five Main Monster Zones per player.
+- Five Spell/Trap Zones per player.
+- One Field Spell Zone per player side, respecting the existing field layout.
+- Graveyard.
+- Banished zone.
+- Extra Deck/Fusion Deck presentation area.
+- Duelist podiums and central stage.
+
+MONSTER ROW:
+- M1 through M5.
+- Approximately 3.0 meters apart horizontally.
+- Standard monster hologram scale capped around 2.5 meters where appropriate.
+- Boss and large Fusion monsters may scale beyond this, including 5.0 meters or more when necessary.
+
+SPELL/TRAP ROW:
+- S1 through S5.
+- Approximately 3.5 meters behind the Monster Zone row.
+- Large vertical projections approximately 2.5 meters tall and 1.7 meters wide.
+- Keep cards readable and prevent overlapping monster holograms.
+
+FIELD SPELL:
+- Place beside the appropriate duel podium.
+- Trigger the environment transition asynchronously.
+- Keep the card's active state visible.
+
+Create a reusable coordinate and transform matrix.
+
+Every zone must support:
+- Player-side orientation.
+- Opponent-side orientation.
+- Card-instance identification.
+- Position changes.
+- Summon and removal transitions.
+- Multiple simultaneous holograms.
+- Correct cleanup.
+
+Do not hardcode different arbitrary positions for each individual card.
+
+==================================================
+PART 8 — SOLID VISION SHADER AND MATERIAL PIPELINE
+==================================================
+
+Create a unified Solid Vision shader/material pipeline for monsters, card projections, equipment, and effects.
+
+SPAWN TRANSITION:
+Approximately 0.0–0.6 seconds:
+- Wireframe scanline sweep from bottom to top.
+- UV-based clipping threshold.
+- Cyan/blue Duel Disk emitter beam.
+- Rising light particles.
+- Energy ring or summoning circle where appropriate.
+
+ACTIVE MATERIAL:
+- Preserve underlying model or card-art texture.
+- Use transparent holographic materials.
+- Subtle Fresnel rim lighting.
+- Approximately 10–15% cyan/gold edge highlight as an initial tuning target.
+- Faint horizontal scanlines.
+- Appropriate Attribute or card-specific tint.
+- Controlled emissive glow.
+
+Do not make all holograms uniformly cyan.
+
+Use the actual card identity, Attribute, and visual theme to guide the presentation.
+
+DESTRUCTION TRANSITION:
+Approximately 0.0–0.8 seconds:
+- Triangular polygon shatter or upward particle dissolution.
+- Glow motes.
+- Appropriate sound/visual timing.
+- Clear the hologram after the duel engine confirms the card has left the field.
+
+The physical card movement into the Graveyard or Banished zone must remain synchronized with the actual duel state.
+
+==================================================
+PART 9 — CARD-SPECIFIC EFFECT PRESENTATIONS
+==================================================
+
+Every card must have an appropriate activation or effect presentation.
+
+Create a reusable CardPresentationRegistry and effect presentation framework.
+
+Do not require manually authored custom code for all 3,239 cards.
+
+Instead, combine:
+- Card-specific visual profiles.
+- Existing card artwork.
+- Card type.
+- Attribute.
+- Monster type.
+- Archetype.
+- Actual effect category.
+- Target information.
+- Chain position.
+- Actual engine events.
+
+Examples:
+
+DESTRUCTION:
+- Energy beam, explosion, shattering, or appropriate card-specific effect.
+
+RECOVERY:
+- Light particles or energy returning to the player.
+
+NEGATION:
+- Defensive barrier, energy interception, or counter projection.
+
+BURN DAMAGE:
+- Appropriate fire, energy, or dark effect.
+
+HEALING:
+- Restorative light or energy effects.
+
+FUSION:
+- Fusion card projection.
+- Fusion vortex.
+- Required materials visibly converging.
+- Fusion monster hologram materialization.
+
+SEARCH:
+- Card projection and appropriate search/retrieval animation.
+- Do not expose concealed opponent information.
+
+SPECIAL SUMMON:
+- Summoning circles, beams, portals, or card-specific effects.
+
+BANISHMENT:
+- Distinct dimensional removal effect.
+
+RETURN TO HAND:
+- Appropriate reverse projection or energy recall.
+
+TRIBUTE:
+- Tribute monsters visibly dissolve or release energy.
+- The summoned monster materializes only after the actual engine confirms the summon.
+
+The effect framework must use the actual card effect classification and duel action events.
+
+Do not invent card effects or display incorrect effects.
+
+==================================================
+PART 10 — CHAIN AND RESPONSE PRESENTATION
+==================================================
+
+Integrate hologram presentation with the existing LIFO chain system.
+
+When multiple cards activate:
+- Display each activation in the correct chain order.
+- Show the correct card projection.
+- Show Chain Link indicators.
+- Play response effects in the correct resolution order.
+- Keep activated cards identifiable.
+- Preserve concealed opponent cards until legitimately revealed.
+
+Visual effects must not interrupt:
+- Player response windows.
+- Opponent response windows.
+- Fusion material selection.
+- Target selection.
+- Summon confirmation.
+- Fast-forward.
+- Existing duel inputs.
+
+The chain system remains authoritative.
+
+==================================================
+PART 11 — FIELD ENVIRONMENTS AND DUEL ARENA STAGES
+==================================================
+
+Create a proper environmental presentation system for Field Spells.
+
+Use modular environment profiles:
+- Skybox.
+- Ground.
+- Background structures.
+- Lighting.
+- Fog.
+- Particles.
+- Environmental animations.
+- Reflection or water effects where appropriate.
+- Soundscape hooks if supported.
+
+Each Field Spell should have an identifiable visual result.
+
+Where full custom environment geometry is not available, use layered environmental geometry and card-art-inspired materials.
+
+Do not simply place a flat image over the entire screen and call it a transformed arena.
+
+Create an actual 3D or layered 2.5D environment that surrounds the duel field.
+
+Keep the battlefield readable and functional.
+
+==================================================
+PART 12 — ANIMATION TIMING AND DUEL FLOW
+==================================================
+
+Create centralized animation timing profiles.
+
+Initial targets:
+- Quick summon: 0.5–0.8 seconds.
+- Standard summon: 0.8–1.5 seconds.
+- Signature summon: 1.5–3.0 seconds.
+- Spell activation: 0.6–1.5 seconds.
+- Trap reveal: 0.4–0.9 seconds.
+- Field Spell transformation: approximately 1.5 seconds.
+- Destruction: approximately 0.8 seconds.
+
+These timings are tuning targets, not reasons to delay actual gameplay.
+
+Animations must be interruptible.
+
+The existing Space fast-forward behavior must remain.
+
+The user must be able to:
+- Watch full animations.
+- Fast-forward animations.
+- Skip Combat FX.
+- Use reduced effects.
+- Use instant summon presentation.
+
+Never lock a player out of a legitimate response or game action because an animation is still running.
+
+==================================================
+PART 13 — HOLOGRAM SETTINGS AND PERFORMANCE
+==================================================
+
+Preserve and expand:
+- Low.
+- Medium.
+- High.
+- Ultra.
+
+LOW:
+- Simplified models and particles.
+- Reduced lighting.
+- Simplified environmental effects.
+- Keep all card representations functional.
+
+MEDIUM:
+- Standard holographic models.
+- Normal animation and lighting.
+
+HIGH:
+- Enhanced models, shadows, lighting, particles, and field transformations.
+
+ULTRA:
+- Highest available model detail.
+- Enhanced shaders.
+- Advanced particles.
+- Higher-quality environmental effects.
+- Full signature monster animations.
+
+Reduced Hologram Effects must remain available.
+
+Performance requirements:
+- Pool reusable particle systems.
+- Reuse geometries and materials.
+- Avoid creating duplicate canvases.
+- Dispose textures and materials correctly.
+- Avoid memory leaks.
+- Cache card artwork.
+- Load models asynchronously.
+- Avoid blocking duel input while assets load.
+- Provide an immediate placeholder presentation until the proper asset is ready.
+- Support multiple monsters and active Spell/Trap projections simultaneously.
+
+A hologram must never crash the duel if an asset fails to load.
+
+==================================================
+PART 14 — UNIVERSAL ASSET GENERATION AND COVERAGE AUDIT
+==================================================
+
+Create an automated asset coverage audit for the entire card database.
+
+For every card, report:
+- Card passcode.
+- Card name.
+- Card type.
+- Rendering tier.
+- Presentation profile.
+- Required assets.
+- Asset load status.
+- Animation profile.
+- Visual coverage status.
+
+The audit must explicitly distinguish:
+1. Fully modeled 3D presentation.
+2. Archetype-based 3D rig.
+3. Card-specific 2.5D holographic reconstruction.
+4. Basic fallback presentation.
+5. Missing or broken presentation.
+
+The target is ZERO missing card presentations.
+
+Every card must receive a valid, card-specific presentation, even if its model quality differs.
+
+Do not count a generic empty prism as a completed monster hologram.
+
+Do not report 100% custom 3D models unless every card actually has one.
+
+The final report must give exact counts for:
+- Total database cards.
+- Monster cards.
+- Spell cards.
+- Trap cards.
+- Full 3D monster models.
+- Archetype-based monster rigs.
+- Card-specific 2.5D monster presentations.
+- Spell presentations.
+- Trap presentations.
+- Field Spell environment profiles.
+- Equip attachment profiles.
+- Missing presentations.
+
+Do not invent counts.
+
+==================================================
+PART 15 — VISUAL ACCEPTANCE TESTS
+==================================================
+
+Test the following actual cards using the existing duel engine.
+
+MONSTER TESTS:
+- Elemental HERO Neos.
+- Elemental HERO Flame Wingman.
+- Elemental HERO Bladedge.
+- Cyber Dragon.
+- Blue-Eyes White Dragon.
+- Dark Magician.
+- At least one ordinary monster without a bespoke model.
+- At least one face-down monster.
+- At least one Fusion Monster.
+
+SPELL TESTS:
+- Polymerization.
+- Skyscraper.
+- A Normal Spell.
+- A Quick-Play Spell.
+- A Continuous Spell.
+- An Equip Spell.
+- A Ritual Spell.
+- A Field Spell.
+
+TRAP TESTS:
+- Mirror Force.
+- A face-down Normal Trap.
+- A Continuous Trap.
+- A Counter Trap.
+- A Trap Monster if available in the supported card pool.
+
+For each test:
+- Confirm the correct card identity.
+- Confirm the correct hologram type.
+- Confirm correct zone placement.
+- Confirm animation.
+- Confirm correct timing.
+- Confirm correct cleanup.
+- Confirm actual duel engine resolution.
+
+Also test:
+- Two or more simultaneous monsters.
+- Five occupied Monster Zones.
+- Multiple Set Spell/Trap cards.
+- Multiple chain links.
+- Opponent-side holograms.
+- Field Spell replacement.
+- Equip target destruction.
+- Trap Monster transformation.
+- Face-down concealment.
+- Fast-forward.
+- Animation skip.
+- Low-quality fallback.
+- Asset load failure.
+- Scene teardown and memory disposal.
+
+==================================================
+PART 16 — ACTUAL VISUAL BROWSER VERIFICATION
+==================================================
+
+A successful TypeScript build does not prove the holograms look good.
+
+If a browser and WebGL context are available, open the actual game and verify rendered output.
+
+Inspect:
+- Monster scale.
+- Model proportions.
+- Zone alignment.
+- Card projection readability.
+- Spell and Trap placement.
+- Field environment transitions.
+- Particle effects.
+- Lighting.
+- Transparency.
+- Animation timing.
+- Multiple simultaneous holograms.
+- Performance.
+
+Capture screenshots or recordings where possible.
+
+If live browser GPU rendering cannot be tested, explicitly report that limitation.
+
+Do not claim visual quality has been verified through Node scene-graph assertions alone.
+
+==================================================
+PART 17 — REGRESSION PROTECTION
+==================================================
+
+Preserve the existing:
+- 3,239-card database.
+- 3,186 Casual starting-available cards.
+- 3,166 Competitive starting-available cards.
+- 53 Special Unlocks.
+- Five original character-creation starter decks.
+- Custom Deck Builder.
+- 80 story missions.
+- 30 character episodes.
+- Three story endings.
+- 14 Meridian lore entries.
+- 16 post-game contracts.
+- 112 NPCs.
+- 167 maps.
+- 74 dorm suites.
+- School reputation.
+- Faculty approval.
+- Curfew patrols.
+- School rankings.
+- Dorm-standing exams.
+- Spectator exhibitions.
+- Existing save migrations.
+- Existing duel engine.
+- Existing Tribute Summon fixes.
+- Existing card art and authentic card effects.
+
+Do not remove existing features to make the new renderer easier to implement.
+
+Do not introduce duplicate card databases or a separate fake duel system.
+
+==================================================
+PART 18 — IMPLEMENTATION ORDER
+==================================================
+
+Implement in this order:
+
+1. Audit current hologram renderer and card database.
+2. Build the universal card presentation registry.
+3. Complete monster presentation coverage for every monster.
+4. Expand bespoke and archetype-specific models.
+5. Implement card-specific 2.5D monster reconstruction for all remaining monsters.
+6. Implement universal Spell projections.
+7. Implement universal Trap projections.
+8. Implement face-down card presentation.
+9. Implement Equip Spell attachments.
+10. Implement Field Spell arena transformations.
+11. Implement Trap Monster transformation.
+12. Implement universal card effect presentations.
+13. Integrate chain and duel action events.
+14. Implement centralized animation and performance settings.
+15. Run complete coverage and regression audits.
+16. Perform actual browser visual verification if available.
+
+Do not stop after building the registry or writing a design plan.
+
+Implement the actual rendering, lifecycle, effects, and integrations.
+
+If the work is too large for one execution, maintain a persistent implementation checklist and continue through every stage. Do not mark incomplete stages as Done.
+
+==================================================
+PART 19 — FINAL IMPLEMENTATION REPORT
+==================================================
+
+At completion, provide a detailed report covering:
+
+A. Universal card coverage.
+B. Monster hologram coverage.
+C. Number of bespoke 3D models.
+D. Number of archetype rigs.
+E. Number of card-specific 2.5D monster presentations.
+F. Spell hologram coverage.
+G. Trap hologram coverage.
+H. Equip attachment coverage.
+I. Field Spell environment coverage.
+J. Trap Monster coverage.
+K. Card-specific effect presentations.
+L. Duel engine event integration.
+M. Chain integration.
+N. Performance and memory behavior.
+O. Quality settings.
+P. Browser visual verification.
+Q. Automated test results.
+R. Regression test results.
+S. Remaining limitations.
+
+Clearly separate:
+- Fully implemented.
+- Partially implemented.
+- Asset generation pending.
+- Tested and verified.
+- Not tested.
+
+Do not claim every card has a custom 3D model if it does not.
+
+Do not claim the Solid Vision system is complete if any card is missing a valid card-specific presentation.
+
+==================================================
+FINAL DESIGN REQUIREMENT
+==================================================
+
+The final experience should resemble an authentic Yu-Gi-Oh! GX Solid Vision duel.
+
+Monsters should appear as living holographic creatures.
+
+Spells should project their actual cards and produce their appropriate visual effects.
+
+Traps should remain concealed until activated, then reveal themselves and unleash their effects.
+
+Equip Spells should physically enhance monsters.
+
+Field Spells should transform the entire environment.
+
+Continuous cards should remain visibly projected while active.
+
+Every card must have a visual identity.
+
+Every hologram must follow the actual duel engine.
+
+The 18 existing monster models are not the finish line.
+
+The goal is UNIVERSAL SOLID VISION COVERAGE ACROSS THE ENTIRE CARD DATABASE.
